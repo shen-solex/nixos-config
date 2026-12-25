@@ -46,5 +46,7 @@ in
         "${home}/.local/share" = owned;
         "${home}/.local/state" = owned;
       };
+
+    hjem.users.${name}.enable = true;
   };
 }

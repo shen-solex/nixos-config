@@ -16,6 +16,8 @@ in
       features.user
       features.laptop
       features.xps9365
+      features.git
+      features.usb-drives
     ];
   };
 
