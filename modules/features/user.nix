@@ -1,0 +1,50 @@
+{ config, ... }:
+let
+  name = config.local.user;
+  home = "/home/${name}";
+in
+{
+  flake.modules.nixos.user = {
+    users.mutableUsers = false;
+    users.users.${name} = {
+      isNormalUser = true;
+      uid = 1000;
+      extraGroups = [
+        "wheel"
+        "networkmanager"
+      ];
+      initialPassword = "changeme";
+    };
+
+    preservation.preserveAt."/persistent".users.${name}.directories = [
+      {
+        directory = ".ssh";
+        mode = "0700";
+      }
+      "nixos-config"
+      "Documents"
+      "Downloads"
+      "Pictures"
+      "Projects"
+      ".local/share/nix"
+      ".local/state/nix"
+    ];
+
+    # parents of preserved dirs must belong to the user, not root
+    systemd.tmpfiles.settings.preservation =
+      let
+        owned = {
+          d = {
+            user = name;
+            group = "users";
+            mode = "0755";
+          };
+        };
+      in
+      {
+        "${home}/.local" = owned;
+        "${home}/.local/share" = owned;
+        "${home}/.local/state" = owned;
+      };
+  };
+}
