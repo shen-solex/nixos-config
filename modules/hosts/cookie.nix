@@ -5,7 +5,9 @@ in
 {
   flake.nixosConfigurations.cookie = inputs.nixpkgs.lib.nixosSystem {
     modules = [
-      inputs.nixos-hardware.nixosModules.dell-xps-13-9360
+      "${inputs.nixos-hardware}/common/cpu/intel/kaby-lake"
+      inputs.nixos-hardware.nixosModules.common-pc-laptop
+      inputs.nixos-hardware.nixosModules.common-pc-laptop-ssd
       features.base
       features.boot
       features.disk
@@ -13,12 +15,12 @@ in
       features.networking
       features.user
       features.laptop
-      features.xps9360
+      features.xps9365
     ];
   };
 
   # Everything specific to this one machine
-  flake.modules.nixos.xps9360 =
+  flake.modules.nixos.xps9365 =
     { lib, ... }:
     {
       nixpkgs.hostPlatform = "x86_64-linux";
@@ -39,5 +41,6 @@ in
       boot.kernelModules = [ "kvm-intel" "tpm_tis" "tpm_crb" ];
       hardware.enableRedistributableFirmware = true; # Wi-Fi and GPU blobs
       hardware.cpu.intel.updateMicrocode = lib.mkDefault true;
+      services.thermald.enable = true;
     };
 }
