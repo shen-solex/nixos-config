@@ -1,10 +1,14 @@
-{ config, ... }:
+{ inputs, config, ... }:
 let
   name = config.local.user;
   home = "/home/${name}";
 in
 {
   flake.modules.nixos.user = {
+    imports = [
+      inputs.hjem.nixosModules.default
+    ];
+
     users.mutableUsers = false;
     users.users.${name} = {
       isNormalUser = true;
