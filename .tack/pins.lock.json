@@ -2,6 +2,7 @@
   "$declared": {
     "disko": "github:nix-community/disko",
     "flake-parts": "github:hercules-ci/flake-parts",
+    "hjem": "github:feel-co/hjem",
     "import-tree": "github:denful/import-tree",
     "nixos-hardware": "github:NixOS/nixos-hardware",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-26.11",
@@ -23,6 +24,15 @@
     "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
     "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
     "lastModified": 1796169493,
+    "public": true
+  },
+  "hjem": {
+    "type": "github",
+    "owner": "feel-co",
+    "repo": "hjem",
+    "rev": "30de372598c69d4e9e60d8dc475b94ade5374f6d",
+    "narHash": "sha256-olKRa9I/qbBn7Al2xLxLUNc4Bv+vYikOXwHlxkswUTw=",
+    "lastModified": 1797908924,
     "public": true
   },
   "import-tree": {

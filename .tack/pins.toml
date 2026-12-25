@@ -18,3 +18,7 @@ url = "github:nix-community/preservation"
 [inputs.nixos-hardware]
 url = "github:NixOS/nixos-hardware"
 follows = { nixpkgs = "nixpkgs" }
+
+[inputs.hjem]
+url = "github:feel-co/hjem"
+follows = { nixpkgs = "nixpkgs" }
