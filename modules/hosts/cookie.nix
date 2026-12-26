@@ -14,6 +14,7 @@ in
       features.ephemeral
       features.networking
       features.user
+      features.secrets
       features.laptop
       features.xps9365
       features.ssh

@@ -29,3 +29,7 @@ url = "github:unnamed-systems/nix-secrets"
 [inputs.wrappers]
 url = "github:nix-community/nix-wrapper-modules"
 follows = { nixpkgs = "nixpkgs" }
+
+[inputs.secrets]
+url = "git+ssh://git@github.com/shen-solex/secrets"
+type = "fetch"

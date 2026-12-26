@@ -72,6 +72,14 @@
     "narHash": "sha256-s/A2rSO2Ndf8Y5yiouesnI/3Zkn9pmVGF2NxFxOUvx8=",
     "lastModified": 1792953443
   },
+  "secrets": {
+    "type": "git",
+    "url": "ssh://git@github.com/shen-solex/secrets",
+    "ref": "HEAD",
+    "rev": "f93179b286c3ed04b73e8b4ab08ee685de24a227",
+    "narHash": "sha256-f9hAaiahZVQvTizTu0++QmqJe2HuuMMMPoMQ7hEamxM=",
+    "lastModified": 1798322031
+  },
   "wrappers": {
     "type": "github",
     "owner": "nix-community",
