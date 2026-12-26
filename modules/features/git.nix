@@ -1,10 +1,11 @@
-{ config, inputs, ... }:
+{ self, config, inputs, ... }:
 let
   name = config.local.user;
 in
 {
   flake.modules.nixos.git = { pkgs, ... }: {
     hjem.users.${name} = {
+      packages = [ self.packages.${pkgs.stdenv.hostPlatform.system}.git-wrapped ];
       files.".ssh/config".text = ''
         Host github.com
           HostName github.com

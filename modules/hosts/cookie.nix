@@ -16,6 +16,7 @@ in
       features.user
       features.laptop
       features.xps9365
+      features.ssh
       features.git
     ];
   };
