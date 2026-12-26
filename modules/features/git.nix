@@ -19,6 +19,7 @@ in
 
   perSystem = { pkgs, lib, ... }: {
     packages.git-wrapped = inputs.wrappers.wrappers.git.wrap {
+      inherit pkgs;
       configFile.content = ''
         [user]
         	name = Larry Hu
