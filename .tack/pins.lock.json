@@ -44,14 +44,21 @@
     "lastModified": 1788467110,
     "public": true
   },
+  "nix-secrets": {
+    "type": "github",
+    "owner": "unnamed-systems",
+    "repo": "nix-secrets",
+    "rev": "e8e02651dff7cf8579bdfcb6d1fccd7692b84948",
+    "narHash": "sha256-kYRS/WYy1womMe8i/w/CkCmxIq+8RnGkAzi4WAnzSTM=",
+    "lastModified": 1797969474
+  },
   "nixos-hardware": {
     "type": "github",
     "owner": "NixOS",
     "repo": "nixos-hardware",
-    "rev": "aad6797258890a23f1199530403b552d09c75ac6",
-    "narHash": "sha256-xjuiIqhOLyxfK163UxnnctDbedzKKRkDQzD9FY74Fig=",
-    "lastModified": 1797933450,
-    "public": true
+    "rev": "c9ac4ad6463f8ad06d145ba850c41260a1048df6",
+    "narHash": "sha256-mMkFI51qykggKq8Ad/dP+o3ezpJrFj6h3aGl+RGw6tU=",
+    "lastModified": 1798301337
   },
   "nixpkgs": {
     "type": "github",

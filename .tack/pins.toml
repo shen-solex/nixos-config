@@ -22,3 +22,6 @@ follows = { nixpkgs = "nixpkgs" }
 [inputs.hjem]
 url = "github:feel-co/hjem"
 follows = { nixpkgs = "nixpkgs" }
+
+[inputs.nix-secrets]
+url = "github:unnamed-systems/nix-secrets"
