@@ -32,4 +32,4 @@ follows = { nixpkgs = "nixpkgs" }
 
 [inputs.secrets]
 url = "git+ssh://git@github.com/shen-solex/secrets"
-type = "fetch"
+

@@ -76,9 +76,9 @@
     "type": "git",
     "url": "ssh://git@github.com/shen-solex/secrets",
     "ref": "HEAD",
-    "rev": "9616fe107119eea435816395c83748c94710a615",
-    "narHash": "sha256-EAifbBojsS0uzMGBCemfR4lcYoPKeI6YSiSMXpd0goA=",
-    "lastModified": 1798325851
+    "rev": "fb38564f8b7ea52a10f206c3db3eb7fec9e6ccb4",
+    "narHash": "sha256-tMyDygM/Hq/5MbO6DchH5eWnMaUti+Y6cfBymuWFB7I=",
+    "lastModified": 1798326327
   },
   "wrappers": {
     "type": "github",
