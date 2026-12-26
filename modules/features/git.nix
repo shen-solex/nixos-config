@@ -5,7 +5,7 @@ in
 {
   flake.modules.nixos.git = { pkgs, ... }: {
     hjem.users.${name} = {
-      files.".ssh/config" = ''
+      files.".ssh/config".text = ''
         Host github.com
           HostName github.com
           User git
