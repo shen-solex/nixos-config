@@ -77,5 +77,13 @@
     "narHash": "sha256-s/A2rSO2Ndf8Y5yiouesnI/3Zkn9pmVGF2NxFxOUvx8=",
     "lastModified": 1792953443,
     "public": true
+  },
+  "wrappers": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "nix-wrapper-modules",
+    "rev": "7689a824420d36f24e1c1c444951486f3cbd14ef",
+    "narHash": "sha256-bdUSluiFW641w+kz+KPA7kbCQJuRvoRh4zcdx2WLr+4=",
+    "lastModified": 1798166264
   }
 }

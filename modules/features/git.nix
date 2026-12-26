@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, inputs, ... }:
 let
   name = config.local.user;
 in
@@ -12,6 +12,16 @@ in
           AddKeysToAgent yes
           IdentityFile ~/.ssh/id_ed25519_git
           IdentitiesOnly yes
+      '';
+    };
+  };
+
+  perSystem = { pkgs, lib, ... }: {
+    packages.git-wrapped = inputs.wrappers.wrappers.git.wrap {
+      configFile.content = ''
+        [user]
+        	name = Larry Hu
+        	email = 199412713+shen-solex@users.noreply.github.com
       '';
     };
   };
