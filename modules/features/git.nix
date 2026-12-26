@@ -4,8 +4,15 @@ let
 in
 {
   flake.modules.nixos.git = { pkgs, ... }: {
-    hjem.users.${name}.packages = [
-      pkgs.gh
-    ];
+    hjem.users.${name} = {
+      files.".ssh/config" = ''
+        Host github.com
+          HostName github.com
+          User git
+          AddKeysToAgent yes
+          IdentityFile ~/.ssh/id_ed25519_git
+          IdentitiesOnly yes
+      '';
+    };
   };
 }

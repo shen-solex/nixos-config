@@ -1,14 +1,12 @@
 {
-  flake.modules.nixos.ssh =
-    { pkgs, ... }:
-    {
-      programs.ssh = {
-        startAgent = true;
-      };
-
-      services.openssh = {
-        enable = false;
-        generateHostKeys = true;
-      };
+  flake.modules.nixos.ssh = {
+    programs.ssh = {
+      startAgent = true;
     };
+
+    services.openssh = {
+      enable = false;
+      generateHostKeys = true;
+    };
+  };
 }
