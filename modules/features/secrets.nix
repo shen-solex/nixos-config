@@ -5,7 +5,7 @@
 
     security.nix-secrets = {
       enable = true;
-      storage = inputs.secrets.outPath + "/src";
+      storage = inputs.secrets + /src;
       identityPaths = [
         "/etc/ssh/ssh_host_ed25519_key"
       ];
