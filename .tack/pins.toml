@@ -28,3 +28,4 @@ url = "github:unnamed-systems/nix-secrets"
 
 [inputs.wrappers]
 url = "github:nix-community/nix-wrapper-modules"
+follows = { nixpkgs = "nixpkgs" }
