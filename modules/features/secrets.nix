@@ -9,10 +9,10 @@ in
     security.nix-secrets = {
       enable = true;
       storage = inputs.secrets + /storage;
-      storagePath = "/home/lhu/secrets/storage";
+      storagePath = "/home/${name}/secrets/storage";
       identityPaths = [
         "/persistent/etc/ssh/ssh_host_ed25519_key"
-        "/persistent/home/lhu/secrets/keys.txt"
+        "/persistent/home/${name}/secrets/keys.txt"
       ];
 
       recipientAliases = {
