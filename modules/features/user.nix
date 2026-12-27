@@ -17,7 +17,7 @@ in
         "wheel"
         "networkmanager"
       ];
-      # hashedPasswordFile = config.security.nix-secrets.secrets.;
+      hashedPasswordFile = config.security.nix-secrets.secrets.${name}.path;
     };
 
     preservation.preserveAt."/persistent".users.${name}.directories = [
