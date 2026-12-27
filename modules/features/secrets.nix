@@ -18,12 +18,12 @@
         all = [ "cookie" "lhu" ];
       };
 
-      secrets = {
-        cookie_lhu = {
-          recipients = [ "lhu" ];
-          neededForUsers = true;
-        };
-      };
+      # secrets = {
+      #   cookie_lhu = {
+      #     recipients = [ "lhu" ];
+      #     neededForUsers = true;
+      #   };
+      # };
     };
 
     preservation.preserveAt."/persistent".users.lhu.directories = [ "secrets" ];
