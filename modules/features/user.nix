@@ -4,10 +4,9 @@ let
   home = "/home/${name}";
 in
 {
-  flake.modules.nixos.user = {
+  flake.modules.nixos.user = { config, ... }: {
     imports = [
       inputs.hjem.nixosModules.default
-      inputs.nix-secrets.nixosModules.default
     ];
 
     users.mutableUsers = false;
