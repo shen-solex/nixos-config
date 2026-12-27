@@ -19,7 +19,7 @@
       };
 
       secrets = {
-        lhu-password = {
+        cookie_lhu = {
           recipients = [ "lhu" ];
           neededForUsers = true;
         };
