@@ -50,6 +50,7 @@
           "/var/lib/systemd/timers"
           "/var/lib/systemd/backlight"
           "/var/lib/systemd/rfkill"
+          "/etc/ssh"
         ];
         files = [
           {

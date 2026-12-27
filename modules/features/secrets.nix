@@ -9,6 +9,7 @@
       storagePath = "/home/lhu/secrets/storage";
       identityPaths = [
         "/etc/ssh/ssh_host_ed25519_key"
+        "/home/lhu/secrets/keys.txt"
       ];
       recipientAliases = {
         cookie = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDTSA3opvhN7u51/ZPhm2hTBxiFyIWivCZRLUOuWNAHF";
@@ -16,5 +17,7 @@
         all = [ "cookie" "lhu" ];
       };
     };
+
+    preservation.preserveAt."/persistent".users.lhu.directories = [ "secrets" ];
   };
 }
