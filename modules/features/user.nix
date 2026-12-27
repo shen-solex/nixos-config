@@ -7,6 +7,7 @@ in
   flake.modules.nixos.user = {
     imports = [
       inputs.hjem.nixosModules.default
+      inputs.nix-secrets.nixosModules.default
     ];
 
     users.mutableUsers = false;
