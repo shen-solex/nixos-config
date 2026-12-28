@@ -21,6 +21,7 @@ in
       features.git
       features.cachy
       features.graphical
+      features.audio
     ];
   };
 
