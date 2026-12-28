@@ -42,10 +42,6 @@
       preserveAt."/persistent" = {
         directories = [
           {
-            directory = "/var/lib/sbctl";
-            mode = "0700";
-          }
-          {
             directory = "/var/lib/nixos"; # stable uid/gid allocation
             inInitrd = true;
           }
@@ -55,6 +51,11 @@
           "/var/lib/systemd/backlight"
           "/var/lib/systemd/rfkill"
           "/etc/ssh"
+          {
+            directory = "/var/lib/sbctl";
+            mode = "0700";
+          }
+          "/var/lib/auto-cryptenroll"
         ];
         files = [
           {
