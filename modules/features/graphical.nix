@@ -107,11 +107,9 @@ in
           }
         ];
       };
-      includeOptional = ''
-        [
-          "~/.config/umbriel/noctalia.toml",
-        ]
-      '';
+      includeOptional = [
+        "~/.config/umbriel/noctalia.toml"
+      ];
     };
   };
 }
