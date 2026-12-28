@@ -4,7 +4,7 @@
       enable = true;
       maxGenerations = 5;
       secureBoot = {
-        autoGenerateKeys.enable = true;
+        autoGenerateKeys = true;
         autoEnrollKeys.enable = true;
       };
     };
