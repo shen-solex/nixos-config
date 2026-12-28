@@ -43,5 +43,7 @@ in
       hardware.enableRedistributableFirmware = true; # Wi-Fi and GPU blobs
       hardware.cpu.intel.updateMicrocode = lib.mkDefault true;
       services.thermald.enable = true;
+      systemd.tpm2.enable = false;
+      boot.initrd.systemd.tpm2.enable = false;
     };
 }
