@@ -19,6 +19,7 @@ in
       features.xps9365
       features.ssh
       features.git
+      features.cachy
     ];
   };
 
