@@ -4,7 +4,7 @@ let
   home = "/home/${name}";
 in
 {
-  flake.modules.nixos.cachy = { config, ... }: {
+  flake.modules.nixos.cachy = { config, pkgs, ... }: {
     imports = with inputs.chaotic.nixosModules; [
       nyx-cache
       nyx-overlay
