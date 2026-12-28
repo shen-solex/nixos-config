@@ -20,6 +20,7 @@ in
       features.ssh
       features.git
       features.cachy
+      features.graphical
     ];
   };
 

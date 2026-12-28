@@ -4,7 +4,7 @@ let
   home = "/home/${name}";
 in
 {
-  flake.modules.nixos.user = { config, pkgs, ... }: {
+  flake.modules.nixos.graphical = { config, pkgs, ... }: {
     imports = [
       inputs.noctalia-greeter.nixosModules.default
       
