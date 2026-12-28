@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.nixos.boot = {
+  flake.modules.nixos.boot = { lib, ... }: {
     imports = [
       inputs.lanzaboote.nixosModules.lanzaboote
     ];
