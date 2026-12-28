@@ -36,3 +36,6 @@ url = "git+ssh://git@github.com/shen-solex/secrets"
 [inputs.chaotic]
 url = "github:chaotic-cx/nyx/nyxpkgs-unstable"
 
+[inputs.lanzaboote]
+url = "github:nix-community/lanzaboote/v1.2.0"
+
