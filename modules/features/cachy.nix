@@ -11,6 +11,6 @@ in
       nyx-registry
     ];
 
-    boot.kernelPackages = pkgs.linuxPackages_cachyos;
+    # boot.kernelPackages = pkgs.linuxPackages_cachyos;
   };
 }
