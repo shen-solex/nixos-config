@@ -1,12 +1,11 @@
 {
-  "$declared": {
-    "disko": "github:nix-community/disko",
-    "flake-parts": "github:hercules-ci/flake-parts",
-    "hjem": "github:feel-co/hjem",
-    "import-tree": "github:denful/import-tree",
-    "nixos-hardware": "github:NixOS/nixos-hardware",
-    "nixpkgs": "github:NixOS/nixpkgs/nixos-26.11",
-    "preservation": "github:nix-community/preservation"
+  "chaotic": {
+    "type": "github",
+    "owner": "chaotic-cx",
+    "repo": "nyx",
+    "rev": "e13ce452a8c2c15f17858deef3192c72c3ee7c8f",
+    "narHash": "sha256-0UGZTILNnEjfw0sobRSKbs1hKRPp5hQuVeRFe7wRc8I=",
+    "lastModified": 1798384871
   },
   "disko": {
     "type": "github",

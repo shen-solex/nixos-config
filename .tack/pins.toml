@@ -33,3 +33,6 @@ follows = { nixpkgs = "nixpkgs" }
 [inputs.secrets]
 url = "git+ssh://git@github.com/shen-solex/secrets"
 
+[inputs.chaotic]
+url = "github:chaotic-cx/nyx/nyxpkgs-unstable"
+
