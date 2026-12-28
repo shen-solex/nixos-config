@@ -22,7 +22,7 @@ in
       features.cachy
       features.graphical
       features.audio
-      features.foot
+      features.terminal
     ];
   };
 

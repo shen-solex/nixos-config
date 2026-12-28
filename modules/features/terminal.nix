@@ -3,7 +3,7 @@ let
   name = config.local.user;
 in
 {
-  flake.modules.nixos.git = { pkgs, ... }:
+  flake.modules.nixos.terminal = { pkgs, ... }:
   let
     foot = self.packages.${pkgs.stdenv.hostPlatform.system}.foot-wrapped;
   in 
