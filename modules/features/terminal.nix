@@ -14,7 +14,7 @@ in
 
     hjem.users.${name} = {
       enable = true;
-      packages = [ ${foot} ];
+      packages = [ foot ];
       systemd = {
         enable = true;
         services.foot = {
