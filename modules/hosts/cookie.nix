@@ -38,10 +38,8 @@ in
         "usb_storage"
         "sd_mod"
         "rtsx_pci_sdmmc"
-        "tpm_tis"
-        "tpm_crb"
       ];
-      boot.kernelModules = [ "kvm-intel" "tpm_tis" "tpm_crb" ];
+      boot.kernelModules = [ "kvm-intel" ];
       hardware.enableRedistributableFirmware = true; # Wi-Fi and GPU blobs
       hardware.cpu.intel.updateMicrocode = lib.mkDefault true;
       services.thermald.enable = true;
