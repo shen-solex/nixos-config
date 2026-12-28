@@ -1,7 +1,9 @@
 {
   flake.modules.nixos.boot = {
-    boot.loader.systemd-boot.enable = true;
-    boot.loader.systemd-boot.configurationLimit = 10;
+    boot.loader.limine = {
+      enable = true;
+      maxGenerations = 5;
+    };
     boot.loader.efi.canTouchEfiVariables = true;
     boot.plymouth.enable = true;
   };
