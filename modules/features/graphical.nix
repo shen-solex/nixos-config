@@ -58,7 +58,7 @@ in
   perSystem = { pkgs, lib, ... }: {
     packages.umbriel-wrapped = inputs.wrappers.wrappers.umbriel.wrap {
       inherit pkgs;
-      package = inputs.umbriel.packages.umbriel;
+      package = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default;
       settings = {
         keybinds = {
           "Mod+Shift+H" = "window-move-left";
