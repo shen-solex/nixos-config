@@ -55,14 +55,10 @@ in
     };
   };
 
-  perSystem = { pkgs, lib, ... }: 
-  let
-    foot = self.packages.${pkgs.stdenv.hostPlatform.system}.foot-wrapped;
-  in
-  {
+  perSystem = { pkgs, lib, ... }: {
     packages.umbriel-wrapped = inputs.wrappers.wrappers.umbriel.wrap {
       inherit pkgs;
-      package = inputs.umbriel.packages.default;
+      package = inputs.umbriel.packages.umbriel;
       settings = {
         keybinds = {
           "Mod+Shift+H" = "window-move-left";
@@ -77,7 +73,7 @@ in
           "Mod+Right" = "window-consume-or-expel-right";
           "Mod+Up" = "column-focus-tab-next";
           "Mod+Down" = "column-focus-tab-previous";
-          "Mod+Return" = "spawn ${foot}/bin/footclient";
+          "Mod+Return" = "spawn footclient";
           "Mod+Space" = { action = "window-toggle-floating"; repeat = false; };
           "Mod+R" = "spawn noctalia msg panel-toggle launcher";
           "Mod+V" = "spawn noctalia msg panel-toggle clipboard";
