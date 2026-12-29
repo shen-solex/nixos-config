@@ -18,7 +18,7 @@ in
       systemd = {
         enable = true;
         services.foot = {
-          description = "Foot daemon mode";
+          description = "Fast, lightweight and minimalistic Wayland terminal emulator.";
           wantedBy = [ "graphical-session.target" ];
           partOf = [ "graphical-session.target" ];
           after = [ "graphical-session.target" ];
@@ -26,6 +26,7 @@ in
             ExecStart = "${foot}/bin/foot --server";
             Restart = "on-failure";
           };
+          environment.PATH = "/etc/profiles/per-user/${name}/bin:/run/current-system/sw/bin";
         };
       };
     };
