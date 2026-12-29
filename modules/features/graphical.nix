@@ -68,6 +68,7 @@ in
           "Mod+Right" = "window-consume-or-expel-right";
           "Mod+Up" = "column-focus-tab-next";
           "Mod+Down" = "column-focus-tab-previous";
+          "Mod+Q" = "window-close";
           "Mod+Return" = "spawn footclient";
           "Mod+Space" = { action = "window-toggle-floating"; repeat = false; };
           "Mod+R" = "spawn noctalia msg panel-toggle launcher";

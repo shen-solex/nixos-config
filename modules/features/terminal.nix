@@ -1,6 +1,7 @@
 { self, config, inputs, ... }:
 let
   name = config.local.user;
+  home = "/home/${name}";
 in
 {
   flake.modules.nixos.terminal = { pkgs, ... }:
@@ -27,8 +28,13 @@ in
             Restart = "on-failure";
           };
           path = [
-            "/run/current-system/sw"
             "/run/wrappers"
+            "${home}/.nix-profile"
+            "/nix/profile"
+            "${home}/.local/state/nix/profile"
+            "/etc/profiles/per-user/${name}"
+            "/nix/var/nix/profiles/default"
+            "/run/current-system/sw"
           ];
         };
       };
