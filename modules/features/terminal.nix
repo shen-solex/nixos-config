@@ -26,7 +26,10 @@ in
             ExecStart = "${foot}/bin/foot --server";
             Restart = "on-failure";
           };
-          environment.PATH = "/etc/profiles/per-user/${name}/bin:/run/current-system/sw/bin";
+          path = [
+            "/run/current-system/sw"
+            "/run/wrappers"
+          ];
         };
       };
     };
