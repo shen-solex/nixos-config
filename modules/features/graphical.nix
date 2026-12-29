@@ -47,6 +47,8 @@ in
         enable = true;
         systemd.enable = true;
       };
+
+      packages = [ pkgs.bibata-cursors ];
     };
   };
 
@@ -56,6 +58,10 @@ in
       package = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default;
       settings = {
         keybinds = {
+          "Mod+H" = "window-focus-left";
+          "Mod+J" = "window-focus-down";
+          "Mod+K" = "window-focus-up";
+          "Mod+L" = "window-focus-right";
           "Mod+Shift+H" = "window-move-left";
           "Mod+Shift+J" = "window-move-down";
           "Mod+Shift+K" = "window-move-up";
@@ -64,16 +70,33 @@ in
           "Mod+Shift+Right" = "column-move-right";
           "Mod+Shift+Up" = "window-focus-next";
           "Mod+Shift+Down" = "window-focus-previous";
-          "Mod+Left" = "window-consume-or-expel-left";
-          "Mod+Right" = "window-consume-or-expel-right";
+          "Mod+Left" = "window-consume-from-left";
+          "Mod+Right" = "window-consume-from-right";
           "Mod+Up" = "column-focus-tab-next";
           "Mod+Down" = "column-focus-tab-previous";
+          "Mod+T" = "column-toggle-tabbed";
+          "Mod+C" = "window-cycle-primary-extent";
+          "Mod+Minus" = "window-modify-primary-extent -0.1";
+          "Mod+Equal" = "window-modify-primary-extent +0.1";
+          "Mod+Shift+Minus" = "window-modify-secondary-extent -0.1";
+          "Mod+Shift+Equal" = "window-modify-secondary-extent +0.1";
+          "Mod+O" = "overview-toggle";
+          "Mod+Shift+O" = "overview-toggle spread";
+          "Mod+S" = "scratchpad-toggle";
+          "Mod+Shift+S" = "window-toggle-scratchpad";
+          "Mod+F" = "window-toggle-maximize";
+          "F11" = "window-toggle-fullscreen";
+          "Mod+W" = "window-minimize";
+          "Mod+Shift+W" = "window-restore-minimized";
           "Mod+Q" = "window-close";
+          "Mod+Slash" = "cheatsheet-toggle";
           "Mod+Return" = "spawn footclient";
           "Mod+Space" = { action = "window-toggle-floating"; repeat = false; };
           "Mod+R" = "spawn noctalia msg panel-toggle launcher";
           "Mod+V" = "spawn noctalia msg panel-toggle clipboard";
           "Print" = { action = "spawn noctalia msg screenshot-region"; repeat = false; };
+          "Mod+Print" = { action = "spawn noctalia msg screenshot-window"; repeat = false; };
+          "Mod+Shift+Print" = { action = "spawn noctalia msg screenshot-all"; repeat = false; };
           "Mod+Escape" = "spawn noctalia msg panel-toggle session";
           "Alt+Tab" = "spawn noctalia msg window-switcher hold";
           "Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse";
@@ -86,6 +109,10 @@ in
           "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up"; allow_when_locked = true; };
           "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down"; allow_when_locked = true; };
         };
+        input.cursor = {
+          theme = "Bibata-Modern-Ice";
+          size = 24;
+        };
         appearance = {
           border_width = 2;
           corner_radius = 4;
@@ -94,12 +121,10 @@ in
           {
             match.is_focused = false;
             opacity = 0.8;
-            blur = true;
           }
           {
             match.is_focused = true;
             opacity = 1.0;
-            blur = false;
           }
         ];
       };
