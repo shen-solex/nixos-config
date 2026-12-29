@@ -36,21 +36,16 @@ in
     };
 
     programs.umbriel.enable = true;
+    programs.umbriel.package = self.packages.${pkgs.stdenv.hostPlatform.system}.umbriel-wrapped;
 
     hjem.users.${name} = {
       imports = [
         inputs.noctalia.hjemModules.default
-        inputs.umbriel.hjemModules.default
       ];
 
       programs.noctalia = {
         enable = true;
         systemd.enable = true;
-      };
-
-      programs.umbriel = {
-        enable = true;
-        package = self.packages.${pkgs.stdenv.hostPlatform.system}.umbriel-wrapped;
       };
     };
   };
