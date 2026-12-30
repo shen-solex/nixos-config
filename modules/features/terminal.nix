@@ -48,6 +48,12 @@ in
         main = {
           font = "BlexMono Nerd Font:size=12";
         };
+        colors-dark = {
+          blur = yes;
+        };
+        colors-light = {
+          blur = yes;
+        };
         cursor = {
           style = "beam";
           unfocused-style = "none";
