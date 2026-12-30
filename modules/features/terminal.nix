@@ -10,7 +10,7 @@ let
 in
 {
   flake.modules.nixos.terminal =
-    { pkgs, utils, ... }:
+    { pkgs, utils, config, ... }:
     let
       foot = self.packages.${pkgs.stdenv.hostPlatform.system}.foot-wrapped;
       shell = utils.toShellPath config.users.users.${name}.shell;
