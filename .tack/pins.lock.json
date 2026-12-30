@@ -1,11 +1,31 @@
 {
+  "$declared": {
+    "chaotic": "github:chaotic-cx/nyx/nyxpkgs-unstable",
+    "disko": "github:nix-community/disko",
+    "flake-parts": "github:hercules-ci/flake-parts",
+    "hjem": "github:feel-co/hjem",
+    "import-tree": "github:denful/import-tree",
+    "lanzaboote": "github:nix-community/lanzaboote/v1.2.0",
+    "nix-secrets": "github:unnamed-systems/nix-secrets",
+    "nixos-hardware": "github:NixOS/nixos-hardware",
+    "nixpkgs": "github:NixOS/nixpkgs/nixos-26.11",
+    "noctalia": "github:noctalia-dev/noctalia",
+    "noctalia-greeter": "github:noctalia-dev/noctalia-greeter",
+    "preservation": "github:nix-community/preservation",
+    "secrets": "git+ssh://git@github.com/shen-solex/secrets",
+    "tack": "github:manic-systems/tack",
+    "umbriel": "github:noctalia-dev/umbriel",
+    "wallpapers": "github:D3Ext/aesthetic-wallpapers",
+    "wrappers": "github:nix-community/nix-wrapper-modules"
+  },
   "chaotic": {
     "type": "github",
     "owner": "chaotic-cx",
     "repo": "nyx",
-    "rev": "b3780d61ce12ecad0e0c4afac9a7cf217989db3b",
-    "narHash": "sha256-320FS16XzlAHmHCQfiPv1U+KDdvf/Qt6lQJPc6QzWPU=",
-    "lastModified": 1798536289
+    "rev": "924241fd496d1ba3b69a2222d9072b83d194786d",
+    "narHash": "sha256-IUqgHlrzeO5IzY/u73JoOT8AkUj+jbrwayrZkoXFT50=",
+    "lastModified": 1798633159,
+    "public": true
   },
   "disko": {
     "type": "github",
@@ -67,9 +87,10 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "c0e0185d28c3e3e945c9a937dc59cc1f7ea5c684",
-    "narHash": "sha256-QrYslaqZivGIsnmrhSal4Jb/S4zR0DQvNH4F2uDWxG0=",
-    "lastModified": 1798433153
+    "rev": "02a9f7a576edafdffba565cbfd9fabf5996e88f6",
+    "narHash": "sha256-uL+VwtefSFGHFkQv2/jqwzHQB7WsnK2KZAVAA5dggV8=",
+    "lastModified": 1798627441,
+    "public": true
   },
   "noctalia": {
     "type": "github",
@@ -115,9 +136,10 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "umbriel",
-    "rev": "f1a614449af2996c4ba33a54685dc494629218ba",
-    "narHash": "sha256-HTLjD4Qp3RZ3AhrKmaMSeR4/qFUX8EKzK3Rpc5NHY2o=",
-    "lastModified": 1798587029
+    "rev": "a51f143431aa8d4defa4eebf092705790d4f39ce",
+    "narHash": "sha256-6/67UtyCwTWcx+v5MnxUvO1LkqIKcdP9Zkn4dXTjmmg=",
+    "lastModified": 1798655561,
+    "public": true
   },
   "wallpapers": {
     "type": "github",
