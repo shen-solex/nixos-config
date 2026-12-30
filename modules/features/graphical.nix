@@ -1,136 +1,455 @@
-{ self, inputs, config, ... }:
+{
+  self,
+  inputs,
+  config,
+  ...
+}:
 let
   name = config.local.user;
 in
 {
-  flake.modules.nixos.graphical = { config, pkgs, ... }: {
-    imports = [
-      inputs.noctalia-greeter.nixosModules.default
-      inputs.noctalia.nixosModules.default
-      inputs.umbriel.nixosModules.default
-    ];
+  flake.modules.nixos.graphical =
+    { config, pkgs, ... }:
+    let
+      platform = pkgs.stdenv.hostPlatform.system;
+    in
+    {
+      imports = [
+        inputs.noctalia-greeter.nixosModules.default
+        inputs.noctalia.nixosModules.default
+        inputs.umbriel.nixosModules.default
+      ];
 
-    nix.settings = {
-      extra-substituters = [ "https://noctalia.cachix.org" ];
-      extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
-    };
+      nix.settings = {
+        extra-substituters = [ "https://noctalia.cachix.org" ];
+        extra-trusted-public-keys = [
+          "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+        ];
+      };
 
-    fonts.packages = [
-      pkgs.inter
-    ];
+      fonts.packages = [
+        pkgs.inter
+      ];
 
-    services.displayManager.noctalia-greeter = {
-      enable = true;
-      settings = {
-        cursor = {
-          theme = "Bibata-Modern-Ice";
-          size = 24;
-          path = pkgs.bibata-cursors;
+      services.displayManager.noctalia-greeter = {
+        enable = true;
+        settings = {
+          cursor = {
+            theme = "Bibata-Modern-Ice";
+            size = 24;
+            path = pkgs.bibata-cursors;
+          };
         };
       };
-    };
-
-    programs.noctalia = {
-      enable = true;
-      recommendedServices.enable = true;
-    };
-
-    programs.umbriel.enable = true;
-    programs.umbriel.package = self.packages.${pkgs.stdenv.hostPlatform.system}.umbriel-wrapped;
-
-    hjem.users.${name} = {
-      imports = [
-        inputs.noctalia.hjemModules.default
-      ];
 
       programs.noctalia = {
         enable = true;
-        systemd.enable = true;
+        recommendedServices.enable = true;
       };
 
-      packages = [ pkgs.bibata-cursors ];
-    };
-  };
+      programs.umbriel.enable = true;
+      programs.umbriel.package = self.packages.${platform}.umbriel-wrapped;
 
-  perSystem = { pkgs, lib, ... }: {
-    packages.umbriel-wrapped = inputs.wrappers.wrappers.umbriel.wrap {
-      inherit pkgs;
-      package = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      settings = {
-        keybinds = {
-          "Mod+H" = "window-focus-left";
-          "Mod+J" = "window-focus-down";
-          "Mod+K" = "window-focus-up";
-          "Mod+L" = "window-focus-right";
-          "Mod+Shift+H" = "window-move-left";
-          "Mod+Shift+J" = "window-move-down";
-          "Mod+Shift+K" = "window-move-up";
-          "Mod+Shift+L" = "window-move-right";
-          "Mod+Shift+Left" = "column-move-left";
-          "Mod+Shift+Right" = "column-move-right";
-          "Mod+Shift+Up" = "window-focus-next";
-          "Mod+Shift+Down" = "window-focus-previous";
-          "Mod+Left" = "window-consume-from-left";
-          "Mod+Right" = "window-consume-from-right";
-          "Mod+Up" = "column-focus-tab-next";
-          "Mod+Down" = "column-focus-tab-previous";
-          "Mod+T" = "column-toggle-tabbed";
-          "Mod+C" = "window-cycle-primary-extent";
-          "Mod+Minus" = "window-modify-primary-extent -0.1";
-          "Mod+Equal" = "window-modify-primary-extent +0.1";
-          "Mod+Shift+Minus" = "window-modify-secondary-extent -0.1";
-          "Mod+Shift+Equal" = "window-modify-secondary-extent +0.1";
-          "Mod+O" = "overview-toggle";
-          "Mod+Shift+O" = "overview-toggle spread";
-          "Mod+S" = "scratchpad-toggle";
-          "Mod+Shift+S" = "window-toggle-scratchpad";
-          "Mod+F" = "window-toggle-maximize";
-          "F11" = "window-toggle-fullscreen";
-          "Mod+W" = "window-minimize";
-          "Mod+Shift+W" = "window-restore-minimized";
-          "Mod+Q" = "window-close";
-          "Mod+Slash" = "cheatsheet-toggle";
-          "Mod+Return" = "spawn footclient";
-          "Mod+Space" = { action = "window-toggle-floating"; repeat = false; };
-          "Mod+R" = "spawn noctalia msg panel-toggle launcher";
-          "Mod+V" = "spawn noctalia msg panel-toggle clipboard";
-          "Print" = { action = "spawn noctalia msg screenshot-region"; repeat = false; };
-          "Mod+Print" = { action = "spawn noctalia msg screenshot-window"; repeat = false; };
-          "Mod+Shift+Print" = { action = "spawn noctalia msg screenshot-all"; repeat = false; };
-          "Mod+Escape" = "spawn noctalia msg panel-toggle session";
-          "Alt+Tab" = "spawn noctalia msg window-switcher hold";
-          "Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse";
-          "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up"; allow_when_locked = true; };
-          "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down"; allow_when_locked = true; };
-          "XF86AudioMute" = { action = "spawn noctalia msg volume-mute"; allow_when_locked = true; };
-          "XF86AudioPlay" = { action = "spawn noctalia msg media toggle"; allow_when_locked = true; };
-          "XF86AudioNext" = { action = "spawn noctalia msg media next"; allow_when_locked = true; };
-          "XF86AudioPrev" = { action = "spawn noctalia msg media previous"; allow_when_locked = true; };
-          "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up"; allow_when_locked = true; };
-          "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down"; allow_when_locked = true; };
+      hjem.users.${name} = {
+        imports = [
+          inputs.noctalia.hjemModules.default
+        ];
+
+        programs.noctalia = {
+          enable = true;
+          systemd.enable = true;
+          package = self.packages.${platform}.noctalia-wrapped;
         };
-        input.cursor = {
-          theme = "Bibata-Modern-Ice";
-          size = 24;
+
+        packages = [ pkgs.bibata-cursors ];
+      };
+    };
+
+  perSystem =
+    { pkgs, lib, ... }:
+    let
+      platform = pkgs.stdenv.hostPlatform.system;
+    in
+    {
+      packages.noctalia-wrapped = inputs.wrappers.wrappers.noctalia.wrap {
+        inherit pkgs;
+        package = inputs.noctalia.packages.${platform}.default;
+        settings = {
+          config_version = 20;
+          bar = {
+            default = {
+              center = [ "audio_visualizer" ];
+              concave_edge_corners = false;
+              end = [
+                "tray"
+                "network"
+                "volume"
+                "battery"
+                "notifications"
+                "clock"
+              ];
+              font_weight = 400;
+              margin_edge = 10;
+              margin_ends = "25%";
+              radius = 10;
+              start = [
+                "control-center"
+                "workspaces"
+                "active_window"
+                "media"
+              ];
+              thickness = 40;
+              widget_spacing = 10;
+              dead_zone = {
+                actions = {
+                  left = "settings-toggle";
+                };
+              };
+            };
+          };
+          battery = {
+            warning_threshold = 20;
+          };
+          desktop_widgets = {
+            schema_version = 2;
+            widget_order = [
+              "desktop-widget-0000000000000001"
+              "desktop-widget-0000000000000002"
+              "desktop-widget-0000000000000003"
+            ];
+            grid = {
+              cell_size = 16;
+              major_interval = 4;
+              visible = true;
+            };
+            widget = {
+              desktop-widget-0000000000000001 = {
+                box_height = 96.0;
+                box_width = 240.0;
+                cx = 184.0;
+                cy = 988.0;
+                output = "eDP-1";
+                placement_height = 1080.0;
+                placement_width = 1920.0;
+                rotation = 0.0;
+                type = "clock";
+                settings = {
+                  background = false;
+                  background_color = "surface";
+                  background_opacity = 0.8;
+                  background_padding = 10;
+                  background_radius = 12;
+                  center_text = true;
+                  circle = true;
+                  clock_style = "digital";
+                  color = "on_surface";
+                  font_family = "";
+                  format = "{:%H:%M}";
+                  shadow = true;
+                  show_seconds = true;
+                  timezone = "";
+                };
+              };
+              desktop-widget-0000000000000002 = {
+                box_height = 0.0;
+                box_width = 0.0;
+                cx = 1770.0;
+                cy = 924.0;
+                output = "eDP-1";
+                placement_height = 1080.0;
+                placement_width = 1920.0;
+                rotation = 0.0;
+                type = "fancy_audio_visualizer";
+                settings = {
+                  background = false;
+                  primary_color = "primary_container";
+                  secondary_color = "on_primary_container";
+                  visualization_mode = "wave";
+                };
+              };
+              desktop-widget-0000000000000003 = {
+                box_height = 0.0;
+                box_width = 0.0;
+                cx = 144.0;
+                cy = 871.0;
+                output = "eDP-1";
+                placement_height = 1080.0;
+                placement_width = 1920.0;
+                rotation = 0.0;
+                type = "weather";
+                settings = {
+                  background = false;
+                  show_forecast = false;
+                };
+              };
+            };
+          };
+          dock = {
+            auto_hide = true;
+            background_opacity = 0.9999999776482582;
+            enabled = true;
+            launcher_position = "start";
+            reserve_space = false;
+            show_dots = true;
+          };
+          location = {
+            auto_locate = true;
+          };
+          lockscreen_widgets = {
+            enabled = true;
+            schema_version = 2;
+            widget_order = [
+              "lockscreen-login-box@eDP-1"
+              "lockscreen-widget-0000000000000001"
+            ];
+            grid = {
+              cell_size = 16;
+              major_interval = 4;
+              visible = true;
+            };
+            widget = {
+              "lockscreen-login-box@eDP-1" = {
+                box_height = 196.0;
+                box_width = 810.0;
+                cx = 960.0;
+                cy = 898.0;
+                output = "eDP-1";
+                placement_height = 1080.0;
+                placement_width = 1920.0;
+                rotation = 0.0;
+                type = "login_box";
+                settings = {
+                  background_color = "surface_container";
+                  background_opacity = 0.88;
+                  background_radius = 12.0;
+                  center_password_text = false;
+                  input_opacity = 1.0;
+                  input_radius = 6.0;
+                  layout = "regular";
+                  show_caps_lock = true;
+                  show_keyboard_layout = true;
+                  show_login_button = true;
+                  show_media = true;
+                  show_media_controls = true;
+                  show_password_reveal = true;
+                  show_session_buttons = true;
+                  show_unlock_hint = true;
+                  show_weather = true;
+                };
+              };
+              lockscreen-widget-0000000000000001 = {
+                box_height = 128.0;
+                box_width = 288.0;
+                cx = 960.0;
+                cy = 220.0;
+                output = "eDP-1";
+                placement_height = 1080.0;
+                placement_width = 1920.0;
+                rotation = 0.0;
+                type = "clock";
+                settings = {
+                  background = false;
+                  clock_style = "digital";
+                  shadow = true;
+                };
+              };
+            };
+          };
+          notification = {
+            background_opacity = 0.9999999776482582;
+          };
+          osd = {
+            background_opacity = 0.9999999776482582;
+            position = "bottom_left";
+            position_vertical = "bottom_left";
+          };
+          shell = {
+            font_family = "Inter";
+            launch_apps_as_systemd_services = true;
+            polkit_agent = true;
+            umbriel_audio_provider_enabled = true;
+            umbriel_overview_close_on_launch_enabled = true;
+            umbriel_overview_type_to_launch_enabled = true;
+            launcher = {
+              app_grid = true;
+              layout = "startmenu";
+            };
+            panel = {
+              control_center_placement = "floating";
+              session_placement = "floating";
+              session_position = "center";
+            };
+            screen_corners = {
+              enabled = true;
+            };
+          };
+          theme = {
+            mode = "auto";
+            source = "wallpaper";
+            terminal_colors = "standard";
+            wallpaper_scheme = "faithful";
+            templates = {
+              builtin_ids = [
+                "gtk3"
+                "gtk4"
+                "umbriel"
+              ];
+            };
+          };
+          widget = {
+            active_window = {
+              max_length = 100;
+            };
+            audio_visualizer = {
+              capsule = true;
+              capsule_radius = 8;
+              show_when_idle = true;
+              width = 100;
+            };
+            clock = {
+              capsule = true;
+              capsule_fill = "primary";
+              capsule_padding = 10;
+              capsule_radius = 8;
+              color = "on_primary";
+            };
+            control-center = {
+              capsule = true;
+              capsule_fill = "primary_container";
+              capsule_radius = 8;
+              glyph = "umbriel";
+              icon_color = "on_primary_container";
+            };
+            media = {
+              album_art_only = true;
+              circular_album_art = true;
+              rotate_album_art = true;
+            };
+            network = {
+              show_label = false;
+            };
+            workspaces = {
+              capsule_radius = 8;
+              style = "minimal";
+            };
+          };
         };
-        appearance = {
-          border_width = 2;
-          corner_radius = 4;
+      };
+      packages.umbriel-wrapped = inputs.wrappers.wrappers.umbriel.wrap {
+        inherit pkgs;
+        package = inputs.umbriel.packages.${platform}.default;
+        settings = {
+          keybinds = {
+            "Mod+H" = "window-focus-left";
+            "Mod+J" = "window-focus-down";
+            "Mod+K" = "window-focus-up";
+            "Mod+L" = "window-focus-right";
+            "Mod+Shift+H" = "window-move-left";
+            "Mod+Shift+J" = "window-move-down";
+            "Mod+Shift+K" = "window-move-up";
+            "Mod+Shift+L" = "window-move-right";
+            "Mod+Shift+Left" = "column-move-left";
+            "Mod+Shift+Right" = "column-move-right";
+            "Mod+Shift+Up" = "window-focus-next";
+            "Mod+Shift+Down" = "window-focus-previous";
+            "Mod+Left" = "window-consume-from-left";
+            "Mod+Right" = "window-consume-from-right";
+            "Mod+Up" = "column-focus-tab-next";
+            "Mod+Down" = "column-focus-tab-previous";
+            "Mod+T" = "column-toggle-tabbed";
+            "Mod+C" = "window-cycle-primary-extent";
+            "Mod+Minus" = "window-modify-primary-extent -0.1";
+            "Mod+Equal" = "window-modify-primary-extent +0.1";
+            "Mod+Shift+Minus" = "window-modify-secondary-extent -0.1";
+            "Mod+Shift+Equal" = "window-modify-secondary-extent +0.1";
+            "Mod+L" = "workspace-set-layout toggle";
+            "Mod+O" = "overview-toggle";
+            "Mod+Shift+O" = "overview-toggle spread";
+            "Mod+S" = "scratchpad-toggle";
+            "Mod+Shift+S" = "window-toggle-scratchpad";
+            "Mod+F" = "window-toggle-maximize";
+            "F11" = "window-toggle-fullscreen";
+            "Mod+W" = "window-minimize";
+            "Mod+Shift+W" = "window-restore-minimized";
+            "Mod+Q" = "window-close";
+            "Mod+Slash" = "cheatsheet-toggle";
+            "Mod+Return" = "spawn footclient";
+            "Mod+Space" = {
+              action = "window-toggle-floating";
+              repeat = false;
+            };
+            "Mod+R" = "spawn noctalia msg panel-toggle launcher";
+            "Mod+V" = "spawn noctalia msg panel-toggle clipboard";
+            "Print" = {
+              action = "spawn noctalia msg screenshot-region";
+              repeat = false;
+            };
+            "Mod+Print" = {
+              action = "spawn noctalia msg screenshot-window";
+              repeat = false;
+            };
+            "Mod+Shift+Print" = {
+              action = "spawn noctalia msg screenshot-all";
+              repeat = false;
+            };
+            "Mod+Escape" = "spawn noctalia msg panel-toggle session";
+            "Alt+Tab" = "spawn noctalia msg window-switcher hold";
+            "Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse";
+            "XF86AudioRaiseVolume" = {
+              action = "spawn noctalia msg volume-up";
+              allow_when_locked = true;
+            };
+            "XF86AudioLowerVolume" = {
+              action = "spawn noctalia msg volume-down";
+              allow_when_locked = true;
+            };
+            "XF86AudioMute" = {
+              action = "spawn noctalia msg volume-mute";
+              allow_when_locked = true;
+            };
+            "XF86AudioPlay" = {
+              action = "spawn noctalia msg media toggle";
+              allow_when_locked = true;
+            };
+            "XF86AudioNext" = {
+              action = "spawn noctalia msg media next";
+              allow_when_locked = true;
+            };
+            "XF86AudioPrev" = {
+              action = "spawn noctalia msg media previous";
+              allow_when_locked = true;
+            };
+            "XF86MonBrightnessUp" = {
+              action = "spawn noctalia msg brightness-up";
+              allow_when_locked = true;
+            };
+            "XF86MonBrightnessDown" = {
+              action = "spawn noctalia msg brightness-down";
+              allow_when_locked = true;
+            };
+          };
+          input.cursor = {
+            theme = "Bibata-Modern-Ice";
+            size = 24;
+          };
+          appearance = {
+            border_width = 2;
+            corner_radius = 4;
+          };
+          window_rule = [
+            {
+              match.is_focused = false;
+              opacity = 0.8;
+            }
+            {
+              match.is_focused = true;
+              opacity = 1.0;
+            }
+          ];
         };
-        window_rule = [
-          {
-            match.is_focused = false;
-            opacity = 0.8;
-          }
-          {
-            match.is_focused = true;
-            opacity = 1.0;
-          }
+        includeOptional = [
+          "~/.config/umbriel/noctalia.toml"
         ];
       };
-      includeOptional = [
-        "~/.config/umbriel/noctalia.toml"
-      ];
     };
-  };
 }

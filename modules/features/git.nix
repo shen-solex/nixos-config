@@ -1,4 +1,9 @@
-{ self, config, inputs, ... }:
+{
+  self,
+  config,
+  inputs,
+  ...
+}:
 let
   name = config.local.user;
 in
