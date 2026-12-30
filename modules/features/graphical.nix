@@ -77,14 +77,47 @@ in
         inherit pkgs;
         package = inputs.noctalia.packages.${platform}.default;
         settings = {
+          config_version = 20;
+          plugins = {
+            enabled = [
+              "noctalia/bongocat"
+              "noctalia/umbriel-companion"
+            ];
+          };
           wallpaper = {
             enable = true;
             fill_mode = "crop";
             directory = "${inputs.wallpapers}/images";
           };
+          idle =  {
+            behavior_order = [
+              "lock"
+              "screen-off"
+              "lock-and-suspend"
+            ];
+            behavior.lock = {
+              action = "lock";
+              enabled = false;
+              timeout = 600.0;
+            };
+            behavior.lock-and-suspend = {
+              action = "lock_and_suspend";
+              enabled = true;
+              timeout = 300.0;
+            };
+            behavior.screen-off = {
+              action = "screen_off";
+              enabled = false;
+              timeout = 660.0;
+            };
+          };
           bar = {
             default = {
-              center = [ "audio_visualizer" ];
+              center = [
+                "cat"
+                "audio_visualizer"
+                "media"
+              ];
               concave_edge_corners = false;
               end = [
                 "tray"
@@ -108,7 +141,7 @@ in
               widget_spacing = 10;
               dead_zone = {
                 actions = {
-                  left = "settings-toggle";
+                  left = "panel-toggle wallpaper";
                 };
               };
             };
@@ -140,9 +173,9 @@ in
                 rotation = 0.0;
                 type = "clock";
                 settings = {
-                  background = false;
+                  background = true;
                   background_color = "surface";
-                  background_opacity = 0.8;
+                  background_opacity = 0.75;
                   background_padding = 10;
                   background_radius = 12;
                   center_text = true;
@@ -174,17 +207,18 @@ in
                 };
               };
               desktop-widget-0000000000000003 = {
-                box_height = 0.0;
-                box_width = 0.0;
-                cx = 144.0;
-                cy = 871.0;
+                box_height = 96.0;
+                box_width = 176.0;
+                cx = 152.0;
+                cy = 876.0;
                 output = "eDP-1";
                 placement_height = 1080.0;
                 placement_width = 1920.0;
                 rotation = 0.0;
                 type = "weather";
                 settings = {
-                  background = false;
+                  background = true;
+                  background_opacity = 0.75;
                   show_forecast = false;
                 };
               };
@@ -262,10 +296,10 @@ in
             };
           };
           notification = {
-            background_opacity = 0.9999999776482582;
+            background_opacity = 0.7499999832361937;
           };
           osd = {
-            background_opacity = 0.9999999776482582;
+            background_opacity = 0.7499999832361937;
             position = "bottom_left";
             position_vertical = "bottom_left";
           };
@@ -281,13 +315,19 @@ in
               layout = "startmenu";
             };
             panel = {
-              control_center_placement = "floating";
+              control_center_placement = "attached";
+              launcher_placement = "attached";
+              launcher_placement = "auto";
               session_placement = "floating";
               session_position = "center";
+              wallpaper_placement = "floating";
+              wallpaper_position = "center";
+              transparency_mode = "soft";
             };
             screen_corners = {
               enabled = true;
             };
+            screenshot.annotate = true;
           };
           theme = {
             mode = "auto";
@@ -304,13 +344,19 @@ in
           };
           widget = {
             active_window = {
-              max_length = 100;
+              max_length = 80;
             };
             audio_visualizer = {
               capsule = true;
               capsule_radius = 8;
               show_when_idle = true;
               width = 100;
+            };
+            bar = {
+              type = "noctalia/umbriel-companion:bar";
+            };
+            cat = {
+              type = "noctalia/bongocat:cat";
             };
             clock = {
               capsule = true;
@@ -325,6 +371,7 @@ in
               capsule_radius = 8;
               glyph = "umbriel";
               icon_color = "on_primary_container";
+              actions.right = "panel-toggle launcher";
             };
             media = {
               album_art_only = true;
@@ -346,6 +393,24 @@ in
         package = inputs.umbriel.packages.${platform}.default;
         settings = {
           keybinds = {
+            "Mod+1" = "workspace-switch --index 1";
+            "Mod+2" = "workspace-switch --index 2";
+            "Mod+3" = "workspace-switch --index 3";
+            "Mod+4" = "workspace-switch --index 4";
+            "Mod+5" = "workspace-switch --index 5";
+            "Mod+6" = "workspace-switch --index 6";
+            "Mod+7" = "workspace-switch --index 7";
+            "Mod+8" = "workspace-switch --index 8";
+            "Mod+9" = "workspace-switch --index 9";
+            "Mod+Shift+1" = "window-move-to-workspace --index 1";
+            "Mod+Shift+2" = "window-move-to-workspace --index 2";
+            "Mod+Shift+3" = "window-move-to-workspace --index 3";
+            "Mod+Shift+4" = "window-move-to-workspace --index 4";
+            "Mod+Shift+5" = "window-move-to-workspace --index 5";
+            "Mod+Shift+6" = "window-move-to-workspace --index 6";
+            "Mod+Shift+7" = "window-move-to-workspace --index 7";
+            "Mod+Shift+8" = "window-move-to-workspace --index 8";
+            "Mod+Shift+9" = "window-move-to-workspace --index 9";
             "Mod+H" = "window-focus-left";
             "Mod+J" = "window-focus-down";
             "Mod+K" = "window-focus-up";
@@ -440,7 +505,7 @@ in
           };
           appearance = {
             prefer_no_csd = true;
-            border_width = 2;
+            border_width = 3;
             corner_radius = 8;
             blur = {
               enabled = true;
@@ -473,6 +538,7 @@ in
             {
               match.is_focused = false;
               opacity = 0.8;
+              border_width = 0;
             }
             {
               match.is_focused = true;

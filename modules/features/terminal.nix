@@ -46,7 +46,7 @@ in
       inherit pkgs;
       settings = {
         main = {
-          font = "BlexMono Nerd Font Mono:size=12";
+          font = "BlexMono Nerd Font:size=12";
         };
         cursor = {
           style = "beam";
