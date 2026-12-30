@@ -362,7 +362,7 @@ in
             "Mod+Equal" = "window-modify-primary-extent +0.1";
             "Mod+Shift+Minus" = "window-modify-secondary-extent -0.1";
             "Mod+Shift+Equal" = "window-modify-secondary-extent +0.1";
-            "Mod+L" = "workspace-set-layout toggle";
+            "Mod+N" = "workspace-set-layout toggle";
             "Mod+O" = "overview-toggle";
             "Mod+Shift+O" = "overview-toggle spread";
             "Mod+S" = "scratchpad-toggle";
