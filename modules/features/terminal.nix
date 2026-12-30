@@ -8,7 +8,7 @@
 let
   name = config.local.user;
   home = "/home/${name}";
-  shell = utils.toShellPath config.users.users.${user}.shell;
+  shell = utils.toShellPath config.users.users.${name}.shell;
 in
 {
   flake.modules.nixos.terminal =
