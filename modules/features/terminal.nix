@@ -49,10 +49,10 @@ in
           font = "BlexMono Nerd Font:size=12";
         };
         colors-dark = {
-          blur = yes;
+          blur = "yes";
         };
         colors-light = {
-          blur = yes;
+          blur = "yes";
         };
         cursor = {
           style = "beam";
