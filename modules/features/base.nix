@@ -12,6 +12,11 @@
         "flakes"
       ];
 
+      nix.settings = {
+        extra-substituters = [ "https://cache.manic.systems" ];
+        extra-trusted-public-keys = [ "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s" ];
+      };
+
       programs.nh = {
         enable = true;
         flake = "/home/lhu/nixos-config";

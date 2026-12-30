@@ -51,3 +51,6 @@ url = "github:noctalia-dev/umbriel"
 [inputs.wallpapers]
 url = "github:D3Ext/aesthetic-wallpapers"
 type = "fetch"
+
+[inputs.tack]
+url = "github:manic-systems/tack"
