@@ -104,7 +104,7 @@ in
               widget_spacing = 10;
               dead_zone = {
                 actions = {
-                  left = "settings-toggle";
+                  left = "wallpaper-set";
                 };
               };
             };
