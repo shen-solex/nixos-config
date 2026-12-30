@@ -1,7 +1,10 @@
-{
+{ inputs, ... }: {
   flake.modules.nixos.base =
     { pkgs, ... }:
     {
+      disabledModules = [ "programs/tack.nix" ];
+      imports = [ inputs.tack.nixosModules.default ];
+
       time.timeZone = "America/New_York";
       i18n.defaultLocale = "en_US.UTF-8";
 
