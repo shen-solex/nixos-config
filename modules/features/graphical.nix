@@ -465,7 +465,6 @@ in
             {
               match.app_id = "^dev.noctalia.Noctalia$";
               default_floating = true;
-              default_size = [ 1020 90 ];
             }
             {
               match.is_focused = false;
