@@ -77,7 +77,11 @@ in
         inherit pkgs;
         package = inputs.noctalia.packages.${platform}.default;
         settings = {
-          config_version = 20;
+          wallpaper = {
+            enable = true;
+            fill_mode = "crop";
+            directory = "${inputs.wallpapers}/images";
+          };
           bar = {
             default = {
               center = [ "audio_visualizer" ];
@@ -104,7 +108,7 @@ in
               widget_spacing = 10;
               dead_zone = {
                 actions = {
-                  left = "wallpaper-set";
+                  left = "settings-toggle";
                 };
               };
             };
