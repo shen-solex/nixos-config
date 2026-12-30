@@ -317,7 +317,7 @@ in
             panel = {
               control_center_placement = "attached";
               launcher_placement = "attached";
-              launcher_placement = "auto";
+              launcher_position = "auto";
               session_placement = "floating";
               session_position = "center";
               wallpaper_placement = "floating";
