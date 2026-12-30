@@ -449,16 +449,18 @@ in
               saturation = 1.1;
             };
           };
-          window_rule = [
-            {
-              blur = true;
-              blur_optimized = true;
-            }
+          layer_rule = [
             {
               match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$";
               blur = true;
               blur_ignore_alpha = 0.6;
               blur_optimized = false;
+            }
+          ];
+          window_rule = [
+            {
+              blur = true;
+              blur_optimized = true;
             }
             {
               match.app_id = "^dev.noctalia.Noctalia$";
