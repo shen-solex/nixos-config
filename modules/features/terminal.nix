@@ -2,19 +2,18 @@
   self,
   config,
   inputs,
-  utils,
   ...
 }:
 let
   name = config.local.user;
   home = "/home/${name}";
-  shell = utils.toShellPath config.users.users.${name}.shell;
 in
 {
   flake.modules.nixos.terminal =
-    { pkgs, ... }:
+    { pkgs, utils, ... }:
     let
       foot = self.packages.${pkgs.stdenv.hostPlatform.system}.foot-wrapped;
+      shell = utils.toShellPath config.users.users.${name}.shell;
     in
     {
       fonts.packages = [
