@@ -134,7 +134,7 @@ in
               center = [
                 "cat"
                 "audio_visualizer"
-                "bar"
+                "media"
               ];
               concave_edge_corners = false;
               end = [
@@ -153,7 +153,7 @@ in
                 "control-center"
                 "workspaces"
                 "active_window"
-                "media"
+                "bar"
               ];
               thickness = 40;
               widget_spacing = 10;
