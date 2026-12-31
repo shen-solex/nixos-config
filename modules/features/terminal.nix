@@ -56,7 +56,7 @@ in
       font.size = 12;
       settings = {
         cursor_shape = "beam";
-        settings.cusor_shape_unfocused = "unchanged";
+        cusor_shape_unfocused = "unchanged";
         include = "~/.config/kitty/themes/noctalia.conf";
       };
     };
