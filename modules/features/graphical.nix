@@ -9,7 +9,12 @@ let
 in
 {
   flake.modules.nixos.graphical =
-    { config, lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       platform = pkgs.stdenv.hostPlatform.system;
     in
@@ -26,395 +31,400 @@ in
       };
 
       config = {
-      nix.settings = {
-        extra-substituters = [ "https://noctalia.cachix.org" ];
-        extra-trusted-public-keys = [
-          "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+        nix.settings = {
+          extra-substituters = [ "https://noctalia.cachix.org" ];
+          extra-trusted-public-keys = [
+            "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+          ];
+        };
+
+        fonts.packages = [
+          pkgs.inter
         ];
-      };
 
-      fonts.packages = [
-        pkgs.inter
-      ];
-
-      services.displayManager.noctalia-greeter = {
-        enable = true;
-        passwordless-sync-users = [ name ];
-        settings = {
-          appearance = {
-            font_family = "Inter";
-          };
-          cursor = {
-            theme = "Bibata-Modern-Ice";
-            size = 24;
-            path = pkgs.bibata-cursors;
+        services.displayManager.noctalia-greeter = {
+          enable = true;
+          passwordless-sync-users = [ name ];
+          settings = {
+            appearance = {
+              font_family = "Inter";
+            };
+            cursor = {
+              theme = "Bibata-Modern-Ice";
+              size = 24;
+              path = pkgs.bibata-cursors;
+            };
           };
         };
-      };
-
-      programs.noctalia = {
-        enable = true;
-        recommendedServices.enable = true;
-      };
-
-      programs.umbriel.enable = true;
-      programs.umbriel.package = self.packages.${platform}.umbriel-wrapped;
-
-      hjem.users.${name} = {
-        imports = [
-          inputs.noctalia.hjemModules.default
-        ];
 
         programs.noctalia = {
           enable = true;
-          systemd.enable = true;
-          package = self.packages.${platform}.noctalia-wrapped.wrap { devices = [ config.local.keyboard ]; };
+          recommendedServices.enable = true;
         };
 
-        packages = [ pkgs.bibata-cursors ];
-      };
+        programs.umbriel.enable = true;
+        programs.umbriel.package = self.packages.${platform}.umbriel-wrapped;
 
-      preservation.preserveAt."/persistent".users.${name}.directories = [ ".local/state/noctalia" ];
+        hjem.users.${name} = {
+          imports = [
+            inputs.noctalia.hjemModules.default
+          ];
+
+          programs.noctalia = {
+            enable = true;
+            systemd.enable = true;
+            package = self.packages.${platform}.noctalia-wrapped.wrap { devices = [ config.local.keyboard ]; };
+          };
+
+          packages = [ pkgs.bibata-cursors ];
+        };
+
+        preservation.preserveAt."/persistent".users.${name}.directories = [ ".local/state/noctalia" ];
       };
     };
 
   perSystem =
-    { config, pkgs, lib, ... }:
+    {
+      config,
+      pkgs,
+      lib,
+      ...
+    }:
     let
       platform = pkgs.stdenv.hostPlatform.system;
     in
     {
       packages.noctalia-wrapped = inputs.wrappers.wrappers.noctalia.wrap (
         { config, lib, ... }: {
-        options.devices = lib.mkOption {
-          type = lib.types.listOf lib.types.str;
-          description = "Devices for evtest to read from";
-        };
+          options.devices = lib.mkOption {
+            type = lib.types.listOf lib.types.str;
+            description = "Devices for evtest to read from";
+          };
 
-        config = {
-        inherit pkgs;
-        package = inputs.noctalia.packages.${platform}.default;
-        settings = {
-          config_version = 20;
-          plugins = {
-            enabled = [
-              "noctalia/bongocat"
-              "noctalia/umbriel-companion"
-            ];
-          };
-          wallpaper = {
-            enable = true;
-            fill_mode = "crop";
-            directory = "${inputs.wallpapers}/images";
-          };
-          idle =  {
-            behavior_order = [
-              "lock"
-              "screen-off"
-              "lock-and-suspend"
-            ];
-            behavior.lock = {
-              action = "lock";
-              enabled = false;
-              timeout = 600.0;
-            };
-            behavior.lock-and-suspend = {
-              action = "lock_and_suspend";
-              enabled = true;
-              timeout = 300.0;
-            };
-            behavior.screen-off = {
-              action = "screen_off";
-              enabled = false;
-              timeout = 660.0;
-            };
-          };
-          bar = {
-            default = {
-              center = [
-                "cat"
-                "audio_visualizer"
-                "media"
-              ];
-              concave_edge_corners = false;
-              end = [
-                "tray"
-                "network"
-                "volume"
-                "battery"
-                "notifications"
-                "clock"
-              ];
-              font_weight = 400;
-              margin_edge = 10;
-              margin_ends = "25%";
-              radius = 10;
-              start = [
-                "control-center"
-                "workspaces"
-                "active_window"
-                "bar"
-              ];
-              thickness = 40;
-              widget_spacing = 10;
-              dead_zone = {
-                actions = {
-                  left = "panel-toggle wallpaper";
+          config = {
+            inherit pkgs;
+            package = inputs.noctalia.packages.${platform}.default;
+            settings = {
+              config_version = 20;
+              plugins = {
+                enabled = [
+                  "noctalia/bongocat"
+                  "noctalia/umbriel-companion"
+                ];
+              };
+              wallpaper = {
+                enable = true;
+                fill_mode = "crop";
+                directory = "${inputs.wallpapers}/images";
+              };
+              idle = {
+                behavior_order = [
+                  "lock"
+                  "screen-off"
+                  "lock-and-suspend"
+                ];
+                behavior.lock = {
+                  action = "lock";
+                  enabled = false;
+                  timeout = 600.0;
+                };
+                behavior.lock-and-suspend = {
+                  action = "lock_and_suspend";
+                  enabled = true;
+                  timeout = 300.0;
+                };
+                behavior.screen-off = {
+                  action = "screen_off";
+                  enabled = false;
+                  timeout = 660.0;
+                };
+              };
+              bar = {
+                default = {
+                  center = [
+                    "cat"
+                    "audio_visualizer"
+                    "media"
+                  ];
+                  concave_edge_corners = false;
+                  end = [
+                    "tray"
+                    "network"
+                    "volume"
+                    "battery"
+                    "notifications"
+                    "clock"
+                  ];
+                  font_weight = 400;
+                  margin_edge = 10;
+                  margin_ends = "25%";
+                  radius = 10;
+                  start = [
+                    "control-center"
+                    "workspaces"
+                    "active_window"
+                    "bar"
+                  ];
+                  thickness = 40;
+                  widget_spacing = 10;
+                  dead_zone = {
+                    actions = {
+                      left = "panel-toggle wallpaper";
+                    };
+                  };
+                };
+              };
+              battery = {
+                warning_threshold = 20;
+              };
+              desktop_widgets = {
+                schema_version = 2;
+                widget_order = [
+                  "desktop-widget-0000000000000001"
+                  "desktop-widget-0000000000000002"
+                  "desktop-widget-0000000000000003"
+                ];
+                grid = {
+                  cell_size = 16;
+                  major_interval = 4;
+                  visible = true;
+                };
+                widget = {
+                  desktop-widget-0000000000000001 = {
+                    box_height = 96.0;
+                    box_width = 240.0;
+                    cx = 184.0;
+                    cy = 988.0;
+                    output = "eDP-1";
+                    placement_height = 1080.0;
+                    placement_width = 1920.0;
+                    rotation = 0.0;
+                    type = "clock";
+                    settings = {
+                      background = true;
+                      background_color = "surface";
+                      background_opacity = 0.75;
+                      background_padding = 10;
+                      background_radius = 12;
+                      center_text = true;
+                      circle = true;
+                      clock_style = "digital";
+                      color = "on_surface";
+                      font_family = "";
+                      format = "{:%H:%M}";
+                      shadow = true;
+                      show_seconds = true;
+                      timezone = "";
+                    };
+                  };
+                  desktop-widget-0000000000000002 = {
+                    box_height = 0.0;
+                    box_width = 0.0;
+                    cx = 1770.0;
+                    cy = 924.0;
+                    output = "eDP-1";
+                    placement_height = 1080.0;
+                    placement_width = 1920.0;
+                    rotation = 0.0;
+                    type = "fancy_audio_visualizer";
+                    settings = {
+                      background = false;
+                      primary_color = "primary_container";
+                      secondary_color = "on_primary_container";
+                      visualization_mode = "wave";
+                    };
+                  };
+                  desktop-widget-0000000000000003 = {
+                    box_height = 96.0;
+                    box_width = 176.0;
+                    cx = 152.0;
+                    cy = 876.0;
+                    output = "eDP-1";
+                    placement_height = 1080.0;
+                    placement_width = 1920.0;
+                    rotation = 0.0;
+                    type = "weather";
+                    settings = {
+                      background = true;
+                      background_opacity = 0.75;
+                      show_forecast = false;
+                    };
+                  };
+                };
+              };
+              dock = {
+                auto_hide = true;
+                background_opacity = 0.9999999776482582;
+                enabled = true;
+                launcher_position = "start";
+                reserve_space = false;
+                show_dots = true;
+              };
+              location = {
+                auto_locate = true;
+              };
+              lockscreen_widgets = {
+                enabled = true;
+                schema_version = 2;
+                widget_order = [
+                  "lockscreen-login-box@eDP-1"
+                  "lockscreen-widget-0000000000000001"
+                ];
+                grid = {
+                  cell_size = 16;
+                  major_interval = 4;
+                  visible = true;
+                };
+                widget = {
+                  "lockscreen-login-box@eDP-1" = {
+                    box_height = 196.0;
+                    box_width = 810.0;
+                    cx = 960.0;
+                    cy = 898.0;
+                    output = "eDP-1";
+                    placement_height = 1080.0;
+                    placement_width = 1920.0;
+                    rotation = 0.0;
+                    type = "login_box";
+                    settings = {
+                      background_color = "surface_container";
+                      background_opacity = 0.88;
+                      background_radius = 12.0;
+                      center_password_text = false;
+                      input_opacity = 1.0;
+                      input_radius = 6.0;
+                      layout = "regular";
+                      show_caps_lock = true;
+                      show_keyboard_layout = true;
+                      show_login_button = true;
+                      show_media = true;
+                      show_media_controls = true;
+                      show_password_reveal = true;
+                      show_session_buttons = true;
+                      show_unlock_hint = true;
+                      show_weather = true;
+                    };
+                  };
+                  lockscreen-widget-0000000000000001 = {
+                    box_height = 128.0;
+                    box_width = 288.0;
+                    cx = 960.0;
+                    cy = 220.0;
+                    output = "eDP-1";
+                    placement_height = 1080.0;
+                    placement_width = 1920.0;
+                    rotation = 0.0;
+                    type = "clock";
+                    settings = {
+                      background = false;
+                      clock_style = "digital";
+                      shadow = true;
+                    };
+                  };
+                };
+              };
+              notification = {
+                background_opacity = 0.7499999832361937;
+              };
+              osd = {
+                background_opacity = 0.7499999832361937;
+                orientation = "vertical";
+                position_vertical = "center_right";
+              };
+              shell = {
+                font_family = "Inter";
+                launch_apps_as_systemd_services = true;
+                polkit_agent = true;
+                greeter_sync.auto_sync = true;
+                umbriel_audio_provider_enabled = true;
+                umbriel_overview_close_on_launch_enabled = true;
+                umbriel_overview_type_to_launch_enabled = true;
+                launcher = {
+                  app_grid = true;
+                  layout = "startmenu";
+                };
+                panel = {
+                  control_center_placement = "attached";
+                  launcher_placement = "attached";
+                  launcher_position = "auto";
+                  session_placement = "floating";
+                  session_position = "center";
+                  wallpaper_placement = "floating";
+                  wallpaper_position = "center";
+                  transparency_mode = "soft";
+                };
+                screen_corners = {
+                  enabled = true;
+                };
+                screenshot.annotate = true;
+              };
+              theme = {
+                mode = "auto";
+                source = "wallpaper";
+                terminal_colors = "standard";
+                wallpaper_scheme = "faithful";
+                templates = {
+                  builtin_ids = [
+                    "gtk3"
+                    "gtk4"
+                    "kitty"
+                    "umbriel"
+                  ];
+                };
+              };
+              widget = {
+                active_window = {
+                  max_length = 80;
+                };
+                audio_visualizer = {
+                  capsule = true;
+                  capsule_radius = 8;
+                  show_when_idle = true;
+                  width = 100;
+                };
+                bar = {
+                  type = "noctalia/umbriel-companion:bar";
+                };
+                cat = {
+                  type = "noctalia/bongocat:cat";
+                  executable_path = lib.getExe pkgs.evtest;
+                  audio_spectrum = true;
+                  input_devices = config.devices;
+                  tappy_mode = true;
+                };
+                clock = {
+                  capsule = true;
+                  capsule_fill = "primary";
+                  capsule_padding = 10;
+                  capsule_radius = 8;
+                  color = "on_primary";
+                };
+                control-center = {
+                  capsule = true;
+                  capsule_fill = "primary_container";
+                  capsule_radius = 8;
+                  glyph = "umbriel";
+                  icon_color = "on_primary_container";
+                  actions.right = "panel-toggle launcher";
+                };
+                media = {
+                  album_art_only = true;
+                  circular_album_art = true;
+                  rotate_album_art = true;
+                };
+                network = {
+                  show_label = false;
+                };
+                workspaces = {
+                  active_pill_size = 1.50;
+                  empty_color = "surface";
+                  focused_color = "surface_container_highest";
+                  occupied_color = "surface_container_high";
+                  style = "regular";
                 };
               };
             };
           };
-          battery = {
-            warning_threshold = 20;
-          };
-          desktop_widgets = {
-            schema_version = 2;
-            widget_order = [
-              "desktop-widget-0000000000000001"
-              "desktop-widget-0000000000000002"
-              "desktop-widget-0000000000000003"
-            ];
-            grid = {
-              cell_size = 16;
-              major_interval = 4;
-              visible = true;
-            };
-            widget = {
-              desktop-widget-0000000000000001 = {
-                box_height = 96.0;
-                box_width = 240.0;
-                cx = 184.0;
-                cy = 988.0;
-                output = "eDP-1";
-                placement_height = 1080.0;
-                placement_width = 1920.0;
-                rotation = 0.0;
-                type = "clock";
-                settings = {
-                  background = true;
-                  background_color = "surface";
-                  background_opacity = 0.75;
-                  background_padding = 10;
-                  background_radius = 12;
-                  center_text = true;
-                  circle = true;
-                  clock_style = "digital";
-                  color = "on_surface";
-                  font_family = "";
-                  format = "{:%H:%M}";
-                  shadow = true;
-                  show_seconds = true;
-                  timezone = "";
-                };
-              };
-              desktop-widget-0000000000000002 = {
-                box_height = 0.0;
-                box_width = 0.0;
-                cx = 1770.0;
-                cy = 924.0;
-                output = "eDP-1";
-                placement_height = 1080.0;
-                placement_width = 1920.0;
-                rotation = 0.0;
-                type = "fancy_audio_visualizer";
-                settings = {
-                  background = false;
-                  primary_color = "primary_container";
-                  secondary_color = "on_primary_container";
-                  visualization_mode = "wave";
-                };
-              };
-              desktop-widget-0000000000000003 = {
-                box_height = 96.0;
-                box_width = 176.0;
-                cx = 152.0;
-                cy = 876.0;
-                output = "eDP-1";
-                placement_height = 1080.0;
-                placement_width = 1920.0;
-                rotation = 0.0;
-                type = "weather";
-                settings = {
-                  background = true;
-                  background_opacity = 0.75;
-                  show_forecast = false;
-                };
-              };
-            };
-          };
-          dock = {
-            auto_hide = true;
-            background_opacity = 0.9999999776482582;
-            enabled = true;
-            launcher_position = "start";
-            reserve_space = false;
-            show_dots = true;
-          };
-          location = {
-            auto_locate = true;
-          };
-          lockscreen_widgets = {
-            enabled = true;
-            schema_version = 2;
-            widget_order = [
-              "lockscreen-login-box@eDP-1"
-              "lockscreen-widget-0000000000000001"
-            ];
-            grid = {
-              cell_size = 16;
-              major_interval = 4;
-              visible = true;
-            };
-            widget = {
-              "lockscreen-login-box@eDP-1" = {
-                box_height = 196.0;
-                box_width = 810.0;
-                cx = 960.0;
-                cy = 898.0;
-                output = "eDP-1";
-                placement_height = 1080.0;
-                placement_width = 1920.0;
-                rotation = 0.0;
-                type = "login_box";
-                settings = {
-                  background_color = "surface_container";
-                  background_opacity = 0.88;
-                  background_radius = 12.0;
-                  center_password_text = false;
-                  input_opacity = 1.0;
-                  input_radius = 6.0;
-                  layout = "regular";
-                  show_caps_lock = true;
-                  show_keyboard_layout = true;
-                  show_login_button = true;
-                  show_media = true;
-                  show_media_controls = true;
-                  show_password_reveal = true;
-                  show_session_buttons = true;
-                  show_unlock_hint = true;
-                  show_weather = true;
-                };
-              };
-              lockscreen-widget-0000000000000001 = {
-                box_height = 128.0;
-                box_width = 288.0;
-                cx = 960.0;
-                cy = 220.0;
-                output = "eDP-1";
-                placement_height = 1080.0;
-                placement_width = 1920.0;
-                rotation = 0.0;
-                type = "clock";
-                settings = {
-                  background = false;
-                  clock_style = "digital";
-                  shadow = true;
-                };
-              };
-            };
-          };
-          notification = {
-            background_opacity = 0.7499999832361937;
-          };
-          osd = {
-            background_opacity = 0.7499999832361937;
-            orientation = "vertical";
-            position_vertical = "center_right";
-          };
-          shell = {
-            font_family = "Inter";
-            launch_apps_as_systemd_services = true;
-            polkit_agent = true;
-            greeter_sync.auto_sync = true;
-            umbriel_audio_provider_enabled = true;
-            umbriel_overview_close_on_launch_enabled = true;
-            umbriel_overview_type_to_launch_enabled = true;
-            launcher = {
-              app_grid = true;
-              layout = "startmenu";
-            };
-            panel = {
-              control_center_placement = "attached";
-              launcher_placement = "attached";
-              launcher_position = "auto";
-              session_placement = "floating";
-              session_position = "center";
-              wallpaper_placement = "floating";
-              wallpaper_position = "center";
-              transparency_mode = "soft";
-            };
-            screen_corners = {
-              enabled = true;
-            };
-            screenshot.annotate = true;
-          };
-          theme = {
-            mode = "auto";
-            source = "wallpaper";
-            terminal_colors = "standard";
-            wallpaper_scheme = "faithful";
-            templates = {
-              builtin_ids = [
-                "gtk3"
-                "gtk4"
-                "kitty"
-                "umbriel"
-              ];
-            };
-          };
-          widget = {
-            active_window = {
-              max_length = 80;
-            };
-            audio_visualizer = {
-              capsule = true;
-              capsule_radius = 8;
-              show_when_idle = true;
-              width = 100;
-            };
-            bar = {
-              type = "noctalia/umbriel-companion:bar";
-            };
-            cat = {
-              type = "noctalia/bongocat:cat";
-              executable_path = lib.getExe pkgs.evtest;
-              audio_spectrum = true;
-              input_devices = config.devices;
-              tappy_mode = true;
-            };
-            clock = {
-              capsule = true;
-              capsule_fill = "primary";
-              capsule_padding = 10;
-              capsule_radius = 8;
-              color = "on_primary";
-            };
-            control-center = {
-              capsule = true;
-              capsule_fill = "primary_container";
-              capsule_radius = 8;
-              glyph = "umbriel";
-              icon_color = "on_primary_container";
-              actions.right = "panel-toggle launcher";
-            };
-            media = {
-              album_art_only = true;
-              circular_album_art = true;
-              rotate_album_art = true;
-            };
-            network = {
-              show_label = false;
-            };
-            workspaces = {
-              active_pill_size = 1.50;
-              empty_color = "surface";
-              focused_color = "surface_container_highest";
-              occupied_color = "surface_container_high";
-              style = "regular";
-            };
-          };
-        };
-        };
         }
       );
 

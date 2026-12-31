@@ -10,7 +10,12 @@ let
 in
 {
   flake.modules.nixos.terminal =
-    { pkgs, config, lib, ... }:
+    {
+      pkgs,
+      config,
+      lib,
+      ...
+    }:
     let
       kitty = self.packages.${pkgs.stdenv.hostPlatform.system}.kitty-wrapped;
     in
@@ -30,7 +35,7 @@ in
           enableDefaultPath = false;
           serviceConfig = {
             ExecStart = "${lib.getExe kitty} --single-instance --start-as=hidden";
-            Restart = "always";          
+            Restart = "always";
           };
         };
       };
