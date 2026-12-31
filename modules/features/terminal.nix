@@ -12,7 +12,6 @@ in
   flake.modules.nixos.terminal =
     { pkgs, utils, config, lib, ... }:
     let
-      foot = self.packages.${pkgs.stdenv.hostPlatform.system}.foot-wrapped;
       kitty = self.packages.${pkgs.stdenv.hostPlatform.system}.kitty-wrapped;
       shell = utils.toShellPath config.users.users.${name}.shell;
     in
