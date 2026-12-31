@@ -16,6 +16,7 @@ in
       extraGroups = [
         "wheel"
         "networkmanager"
+        "input"
       ];
       hashedPasswordFile = config.security.nix-secrets.secrets.${name}.path;
     };

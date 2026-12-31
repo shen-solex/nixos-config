@@ -39,11 +39,15 @@ in
 
       services.displayManager.noctalia-greeter = {
         enable = true;
+        passwordless-sync-users = true;
+        cursorTheme.package = pkgs.bibata-cursors;
         settings = {
+          appearance = {
+            font_family = "Inter";
+          };
           cursor = {
             theme = "Bibata-Modern-Ice";
             size = 24;
-            path = pkgs.bibata-cursors;
           };
         };
       };
