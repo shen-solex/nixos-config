@@ -10,7 +10,7 @@ let
 in
 {
   flake.modules.nixos.terminal =
-    { pkgs, utils, config, ... }:
+    { pkgs, utils, config, lib, ... }:
     let
       foot = self.packages.${pkgs.stdenv.hostPlatform.system}.foot-wrapped;
       kitty = self.packages.${pkgs.stdenv.hostPlatform.system}.kitty-wrapped;
@@ -24,7 +24,7 @@ in
 
       hjem.users.${name} = {
         enable = true;
-        packages = [ foot self.packages.${pkgs.stdenv.hostPlatform.system}.kitty-wrapped ];
+        packages = [ foot kitty ];
         systemd = {
           enable = true;
           services.foot = {
