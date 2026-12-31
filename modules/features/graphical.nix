@@ -374,7 +374,7 @@ in
               type = "noctalia/bongocat:cat";
               executable_path = lib.getExe pkgs.evtest;
               audio_spectrum = true;
-              input_devices = devices;
+              input_devices = config.devices;
               tappy_mode = true;
             };
             clock = {
