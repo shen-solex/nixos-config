@@ -78,7 +78,7 @@ in
     };
     packages.kitty-wrapped = inputs.wrappers.wrappers.kitty.wrap {
       inherit pkgs;
-      font.name = "JetBrainsMono Nerd Font"
+      font.name = "JetBrainsMono Nerd Font";
       font.size = 12;
       settings.globinclude = "~/.config/kitty/themes/noctalia.conf";
     };
