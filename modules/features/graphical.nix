@@ -410,7 +410,8 @@ in
           };
         };
         };
-      );
+        };
+      )
 
       packages.umbriel-wrapped = inputs.wrappers.wrappers.umbriel.wrap {
         inherit pkgs;
