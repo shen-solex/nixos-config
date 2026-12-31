@@ -38,6 +38,7 @@ url = "github:chaotic-cx/nyx/nyxpkgs-unstable"
 
 [inputs.lanzaboote]
 url = "github:nix-community/lanzaboote/v1.2.0"
+follows = { nixpkgs = "nixpkgs" }
 
 [inputs.noctalia-greeter]
 url = "github:noctalia-dev/noctalia-greeter"
