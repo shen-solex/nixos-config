@@ -9,7 +9,7 @@ let
 in
 {
   flake.modules.nixos.graphical =
-    { config, pkgs, ... }:
+    { config, lib, pkgs, ... }:
     let
       platform = pkgs.stdenv.hostPlatform.system;
     in
