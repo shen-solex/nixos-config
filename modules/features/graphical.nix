@@ -134,7 +134,7 @@ in
               center = [
                 "cat"
                 "audio_visualizer"
-                "media"
+                "bar"
               ];
               concave_edge_corners = false;
               end = [
