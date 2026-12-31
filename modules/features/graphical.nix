@@ -20,6 +20,12 @@ in
         inputs.umbriel.nixosModules.default
       ];
 
+      options.local.keyboard = lib.mkOption {
+        type = lib.types.str;
+        description = "Keyboard that evtest will read from";
+      };
+
+      config = {
       nix.settings = {
         extra-substituters = [ "https://noctalia.cachix.org" ];
         extra-trusted-public-keys = [
@@ -58,13 +64,14 @@ in
         programs.noctalia = {
           enable = true;
           systemd.enable = true;
-          package = self.packages.${platform}.noctalia-wrapped;
+          package = self.packages.${platform}.noctalia-wrapped.wrap { devices = [ keyboard ] };
         };
 
         packages = [ pkgs.bibata-cursors ];
       };
 
       preservation.preserveAt."/persistent".users.${name}.directories = [ ".local/state/noctalia" ];
+      };
     };
 
   perSystem =
@@ -73,12 +80,14 @@ in
       platform = pkgs.stdenv.hostPlatform.system;
     in
     {
-      options.local.keyboard = lib.mkOption {
-        type = lib.types.str;
-        description = "Keyboard that evtest will read inputs from";
-      };
+      packages.noctalia-wrapped = inputs.wrappers.wrappers.noctalia.wrap (
+        { config, lib, ... }: {
+        options.devices = lib.mkOption {
+          type = lib.types.listOf lib.types.str;
+          description = "Devices for evtest to read from";
+        };
 
-      packages.noctalia-wrapped = inputs.wrappers.wrappers.noctalia.wrap {
+        config = {
         inherit pkgs;
         package = inputs.noctalia.packages.${platform}.default;
         settings = {
@@ -365,7 +374,7 @@ in
               type = "noctalia/bongocat:cat";
               executable_path = lib.getExe pkgs.evtest;
               audio_spectrum = true;
-              input_devices = [ config.local.keyboard ];
+              input_devices = devices;
               tappy_mode = true;
             };
             clock = {
@@ -400,7 +409,9 @@ in
             };
           };
         };
-      };
+        };
+        };
+      );
 
       packages.umbriel-wrapped = inputs.wrappers.wrappers.umbriel.wrap {
         inherit pkgs;
