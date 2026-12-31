@@ -39,7 +39,7 @@ in
 
       services.displayManager.noctalia-greeter = {
         enable = true;
-        passwordless-sync-users = true;
+        passwordless-sync-users = [ name ];
         cursorTheme.package = pkgs.bibata-cursors;
         settings = {
           appearance = {
