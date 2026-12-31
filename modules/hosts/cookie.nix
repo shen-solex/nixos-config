@@ -35,6 +35,7 @@ in
       system.stateVersion = "26.11"; # set once at install, then leave it
 
       local.disk = "/dev/disk/by-id/nvme-PM961_NVMe_SAMSUNG_256GB__S364NX0J727863";
+      local.keyboard = "/dev/input/by-path/platform-i8042-serio-0-event-kbd";
 
       boot.initrd.availableKernelModules = [
         "xhci_pci"

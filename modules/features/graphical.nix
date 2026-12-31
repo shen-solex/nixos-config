@@ -358,6 +358,10 @@ in
             };
             cat = {
               type = "noctalia/bongocat:cat";
+              executable_path = lib.getExe pkgs.evtest;
+              audio_spectrum = true;
+              input_devices = [ config.local.keyboard ];
+              tappy_mode = true;
             };
             clock = {
               capsule = true;
