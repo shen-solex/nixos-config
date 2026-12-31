@@ -23,6 +23,7 @@ in
       features.graphical
       features.audio
       features.terminal
+      features.browser
     ];
   };
 
