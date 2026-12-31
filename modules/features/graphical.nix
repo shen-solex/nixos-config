@@ -300,8 +300,8 @@ in
           };
           osd = {
             background_opacity = 0.7499999832361937;
-            position = "bottom_left";
-            position_vertical = "bottom_left";
+            orientation = "vertical";
+            position_vertical = "center_right";
           };
           shell = {
             font_family = "Inter";
@@ -338,6 +338,7 @@ in
               builtin_ids = [
                 "gtk3"
                 "gtk4"
+                "kitty"
                 "umbriel"
               ];
             };
@@ -382,8 +383,11 @@ in
               show_label = false;
             };
             workspaces = {
-              capsule_radius = 8;
-              style = "minimal";
+              active_pill_size = 1.50;
+              empty_color = "surface";
+              focused_color = "surface_container_highest";
+              occupied_color = "surface_container_high";
+              style = "regular";
             };
           };
         };

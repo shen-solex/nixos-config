@@ -10,31 +10,18 @@ let
 in
 {
   flake.modules.nixos.terminal =
-    { pkgs, utils, config, lib, ... }:
+    { pkgs, config, lib, ... }:
     let
       kitty = self.packages.${pkgs.stdenv.hostPlatform.system}.kitty-wrapped;
-      shell = utils.toShellPath config.users.users.${name}.shell;
     in
     {
       fonts.packages = [
-        pkgs.nerd-fonts.blex-mono
         pkgs.nerd-fonts.jetbrains-mono
       ];
 
       hjem.users.${name} = {
         enable = true;
         packages = [ kitty ];
-        # systemd.services.kitty = {
-        #   description = "Fast, feature-rich, GPU based terminal emulator";
-        #   wantedBy = [ "graphical-session.target" ];
-        #   partOf = [ "graphical-session.target" ];
-        #   after = [ "graphical-session.target" ];
-        #   enableDefaultPath = false;
-        #   serviceConfig = {
-        #     UnsetEnvironment = "__NIXOS_SET_ENVIRONMENT_DONE __ETC_PROFILE_DONE";
-        #     ExecStart = "${shell} -l -c 'exec ${lib.getExe kitty} --single-instance --start-as=hidden'";
-        #     Restart = "always";
-        #   };
         systemd.services.kitty = {
           description = "Fast, feature-rich, GPU based terminal emulator";
           wantedBy = [ "graphical-session.target" ];
