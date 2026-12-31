@@ -73,6 +73,12 @@ in
       platform = pkgs.stdenv.hostPlatform.system;
     in
     {
+      options.local.keyboard = lib.mkOption {
+        type = lib.types.str;
+        description = "Keyboard that evtest will read inputs from";
+      };
+
+      config = {
       packages.noctalia-wrapped = inputs.wrappers.wrappers.noctalia.wrap {
         inherit pkgs;
         package = inputs.noctalia.packages.${platform}.default;
@@ -396,6 +402,8 @@ in
           };
         };
       };
+      };
+
       packages.umbriel-wrapped = inputs.wrappers.wrappers.umbriel.wrap {
         inherit pkgs;
         package = inputs.umbriel.packages.${platform}.default;
