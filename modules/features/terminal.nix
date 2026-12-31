@@ -80,7 +80,9 @@ in
       inherit pkgs;
       font.name = "JetBrainsMono Nerd Font";
       font.size = 12;
-      settings.globinclude = "~/.config/kitty/themes/noctalia.conf";
+      cursor_shape = "beam";
+      cursor_shape_unfocused = "unchanged";
+      settings.include = "~/.config/kitty/themes/noctalia.conf";
     };
   };
 }
