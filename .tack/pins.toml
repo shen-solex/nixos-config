@@ -1,12 +1,8 @@
-[all_follow]
-nixpkgs = ["nixpkgs-lib"]
-
 [inputs.nixpkgs]
 url = "github:NixOS/nixpkgs/nixos-26.11"
 
 [inputs.flake-parts]
 url = "github:hercules-ci/flake-parts"
-follows = { nixpkgs-lib = "nixpkgs" }
 
 [inputs.import-tree]
 url = "github:denful/import-tree"
@@ -17,6 +13,7 @@ follows = { nixpkgs = "nixpkgs" }
 
 [inputs.preservation]
 url = "github:nix-community/preservation"
+follows = { nixpkgs = "nixpkgs" }
 
 [inputs.nixos-hardware]
 url = "github:NixOS/nixos-hardware"
@@ -44,15 +41,12 @@ url = "github:nix-community/lanzaboote/v1.2.0"
 
 [inputs.noctalia-greeter]
 url = "github:noctalia-dev/noctalia-greeter"
-exclude_follow = ["nixpkgs"]
 
 [inputs.noctalia]
 url = "github:noctalia-dev/noctalia"
-exclude_follow = ["nixpkgs"]
 
 [inputs.umbriel]
 url = "github:noctalia-dev/umbriel"
-exclude_follow = ["nixpkgs"]
 
 [inputs.wallpapers]
 url = "github:D3Ext/aesthetic-wallpapers"
