@@ -325,6 +325,7 @@ in
             font_family = "Inter";
             launch_apps_as_systemd_services = true;
             polkit_agent = true;
+            greeter_sync.auto_sync = true;
             umbriel_audio_provider_enabled = true;
             umbriel_overview_close_on_launch_enabled = true;
             umbriel_overview_type_to_launch_enabled = true;

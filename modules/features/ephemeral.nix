@@ -56,6 +56,7 @@
             mode = "0700";
           }
           "/var/lib/auto-cryptenroll"
+          "/var/lib/noctalia-greeter"
         ];
         files = [
           {
