@@ -64,7 +64,7 @@ in
         programs.noctalia = {
           enable = true;
           systemd.enable = true;
-          package = self.packages.${platform}.noctalia-wrapped.wrap { devices = [ keyboard ] };
+          package = self.packages.${platform}.noctalia-wrapped.wrap { devices = [ keyboard ]; };
         };
 
         packages = [ pkgs.bibata-cursors ];
