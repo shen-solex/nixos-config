@@ -541,7 +541,7 @@ in
             }
             {
               match.is_focused = false;
-              opacity = 0.8;
+              opacity = 0.75;
               border_width = 0;
             }
             {
