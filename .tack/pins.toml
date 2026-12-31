@@ -44,12 +44,15 @@ url = "github:nix-community/lanzaboote/v1.2.0"
 
 [inputs.noctalia-greeter]
 url = "github:noctalia-dev/noctalia-greeter"
+exclude_follow = ["nixpkgs"]
 
 [inputs.noctalia]
 url = "github:noctalia-dev/noctalia"
+exclude_follow = ["nixpkgs"]
 
 [inputs.umbriel]
 url = "github:noctalia-dev/umbriel"
+exclude_follow = ["nixpkgs"]
 
 [inputs.wallpapers]
 url = "github:D3Ext/aesthetic-wallpapers"
