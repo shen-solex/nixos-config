@@ -23,7 +23,7 @@ in
 
       hjem.users.${name} = {
         enable = true;
-        packages = [ foot kitty ];
+        packages = [ kitty ];
         # systemd.services.kitty = {
         #   description = "Fast, feature-rich, GPU based terminal emulator";
         #   wantedBy = [ "graphical-session.target" ];
