@@ -444,7 +444,7 @@ in
             "Mod+Shift+W" = "window-restore-minimized";
             "Mod+Q" = "window-close";
             "Mod+Slash" = "cheatsheet-toggle";
-            "Mod+Return" = "spawn footclient";
+            "Mod+Return" = "spawn kitty -1";
             "Mod+Space" = {
               action = "window-toggle-floating";
               repeat = false;
