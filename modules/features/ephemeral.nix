@@ -56,7 +56,12 @@
             mode = "0700";
           }
           "/var/lib/auto-cryptenroll"
-          "/var/lib/noctalia-greeter"
+          {
+            directory = "/var/lib/noctalia-greeter";
+            user = "greeter";
+            group = "greeter";
+            mode = "0750";
+          }
         ];
         files = [
           {
