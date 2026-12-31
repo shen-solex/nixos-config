@@ -1,3 +1,6 @@
+[all_follow]
+nixpkgs = ["nixpkgs-lib"]
+
 [inputs.nixpkgs]
 url = "github:NixOS/nixpkgs/nixos-26.11"
 
