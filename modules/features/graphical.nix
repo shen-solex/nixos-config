@@ -68,7 +68,7 @@ in
     };
 
   perSystem =
-    { pkgs, lib, ... }:
+    { config, pkgs, lib, ... }:
     let
       platform = pkgs.stdenv.hostPlatform.system;
     in
