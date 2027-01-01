@@ -22,7 +22,7 @@
 
       programs.nh = {
         enable = true;
-        flake = "/home/lhu/nixos-config";
+        package = self.packages.${pkgs.stdenv.hostPlatform.system}.nh-wrapped;
         clean = {
           enable = true;
           extraArgs = "--keep 5 --keep-since 3d";
@@ -33,4 +33,13 @@
         git
       ];
     };
+
+  perSystem = { pkgs, lib, ... }: {
+    packages.nh-wrapped = inputs.wrappers.wrappers.nh.wrap {
+      inherit pkgs;
+      rom = true;
+      searchChannel = "nixpkgs-26.11";
+      flake = "/home/lhu/nixos-config";
+    };
+  };
 }
