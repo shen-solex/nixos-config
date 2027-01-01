@@ -29,6 +29,6 @@ in
       '';
     };
 
-    preservation.preserveAt."/persistent".users.${name}.directories = [ ".config/gtk-3.0" ".config/gtk-4.0" ];
+    preservation.preserveAt."/persistent".users.${name}.directories = [ ".config/dconf" ];
   };
 }
