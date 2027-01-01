@@ -56,8 +56,9 @@ in
       };
       settings = {
         shell = (lib.getExe self'.packages.zsh-wrapped);
+        shell_integration = "disabled";
         enabled_layouts = "splits, fat, grid, horizontal, splits, stack, tall, vertical";
-        cursor_trail = 1;
+        cursor_trail = 2;
         include = "~/.config/kitty/themes/noctalia.conf";
       };
     };
@@ -69,6 +70,12 @@ in
         source ${pkgs.zsh-autocomplete}/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh
         source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
         source ${pkgs.zsh-vi-mode}/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh
+        if test -n "$KITTY_INSTALLATION_DIR"; then
+            export KITTY_SHELL_INTEGRATION="enabled"
+            autoload -Uz -- "$KITTY_INSTALLATION_DIR"/shell-integration/zsh/kitty-integration
+            kitty-integration
+            unfunction kitty-integration
+        fi
         eval "$(${lib.getExe pkgs.starship} init zsh)"
         eval "$(${lib.getExe pkgs.zoxide} init zsh)"
         source ${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
