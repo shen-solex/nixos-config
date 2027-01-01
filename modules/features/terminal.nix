@@ -29,6 +29,7 @@ in
         packages = [
           kitty
           pkgs.eza
+          pkgs.zoxide
           pkgs.trash-cli
         ];
         systemd.services.kitty = {
@@ -58,7 +59,7 @@ in
         shell = (lib.getExe self'.packages.zsh-wrapped);
         shell_integration = "disabled";
         enabled_layouts = "splits, fat, grid, horizontal, splits, stack, tall, vertical";
-        cursor_trail = 2;
+        cursor_trail = 1;
         include = "~/.config/kitty/themes/noctalia.conf";
       };
     };
