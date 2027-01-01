@@ -45,7 +45,7 @@ in
         };
       };
 
-      preservation.preserveAt."/persistent".users.${name}.directories = [ ".local/share/zsh/chpwd-recent-dirs" ];
+      preservation.preserveAt."/persistent".users.${name}.files = [ ".local/share/zsh" ];
     };
 
   perSystem = { pkgs, lib, self', ... }: {
