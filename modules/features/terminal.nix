@@ -45,7 +45,7 @@ in
       };
     };
 
-  perSystem = { pkgs, lib, ... }: {
+  perSystem = { pkgs, lib, self', ... }: {
     packages.kitty-wrapped = inputs.wrappers.wrappers.kitty.wrap {
       inherit pkgs;
       font.name = "JetBrainsMono Nerd Font";
